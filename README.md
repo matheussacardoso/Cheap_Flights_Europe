@@ -44,6 +44,26 @@ This app automates that entire process. It scans budget airlines in the backgrou
 3. **Define your flight preferences** (preferred hours, max price per leg or total).
 4. **Let it run:** The tool scans low-cost carriers and surfaces matching flight bundles ready to book.
 
+## 🐳 Run with Docker
+
+The whole app runs as two containers: the FastAPI backend (gunicorn + uvicorn workers) and the Angular app on nginx, which also proxies `/api/` to the backend so the browser talks to one origin.
+
+```bash
+docker compose up --build                     # build from this checkout, open http://localhost:8080
+docker compose pull && docker compose up -d   # or run the images published to GHCR (TAG=latest by default)
+docker compose -f compose.dev.yaml up --build # development: live reload, app on :4200, API (+ /docs) on :8000
+```
+
+Backend settings are read from `backend/.env` when it exists (see `backend/.env.example`). Set `PORT` to publish on another port, and `TAG` to run a released version (`TAG=1.2.0`).
+
+## 🔄 CI/CD
+
+GitHub Actions (`.github/workflows/`):
+
+- **CI** (`ci.yml`, every pull request): backend `ruff` + `pytest`; frontend lint, Prettier, Vitest and production build; then both Docker images are built and the compose stack is smoke-tested through the nginx proxy.
+- **Release** (`release.yml`, pushes to `main` and `v*.*.*` tags): runs CI, then publishes multi-arch (amd64/arm64) images to GitHub Container Registry: `ghcr.io/matheussacardoso/cheap-flights-europe-backend` and `-frontend`, tagged `latest` + `sha-<commit>` on `main`, and the version (`1.2.0`, `1.2`) on tags.
+- **Dependabot** (`dependabot.yml`) proposes weekly updates for pip, npm, the Docker base images and the actions.
+
 ---
 
 Enjoy your extra days off and spend less time refreshing flight tables! 🌍✈️

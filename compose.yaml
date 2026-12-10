@@ -1,0 +1,23 @@
+# Whole app on http://localhost:8080 (the frontend's nginx proxies /api/ to the backend).
+#   docker compose up --build        build the images from this checkout
+#   docker compose pull && docker compose up -d   run the images CI published to GHCR (TAG=latest)
+services:
+  backend:
+    image: ghcr.io/matheussacardoso/cheap-flights-europe-backend:${TAG:-latest}
+    build: ./backend
+    env_file:
+      - path: backend/.env
+        required: false
+    environment:
+      ENVIRONMENT: production
+    restart: unless-stopped
+
+  frontend:
+    image: ghcr.io/matheussacardoso/cheap-flights-europe-frontend:${TAG:-latest}
+    build: ./frontend
+    ports:
+      - "${PORT:-8080}:8080"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped

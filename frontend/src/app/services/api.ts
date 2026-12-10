@@ -1,7 +1,9 @@
 import { HttpParams } from '@angular/common/http';
 
-/** Base URL of the FastAPI backend. */
-export const API_BASE_URL = 'http://127.0.0.1:8000';
+import { environment } from '../../environments/environment';
+
+/** Base URL of the FastAPI backend: its dev server under `ng serve`, `/api` (nginx proxy) in builds. */
+export const API_BASE_URL = environment.apiBaseUrl;
 
 /**
  * Query params from a search object. HttpParams sends empty values too, so optional fields that

@@ -1,0 +1,36 @@
+# Development: both apps reload on code changes. Frontend http://localhost:4200, API docs
+# http://localhost:8000/docs.
+#   docker compose -f compose.dev.yaml up --build
+# Its own project name, so it runs beside (not instead of) the production stack in compose.yaml.
+name: cheap-flights-europe-dev
+
+services:
+  backend:
+    build:
+      context: ./backend
+      target: dev
+    env_file:
+      - path: backend/.env
+        required: false
+    environment:
+      ENVIRONMENT: development
+      # Bind mounts on Windows/macOS don't forward file events, so uvicorn's reloader polls.
+      WATCHFILES_FORCE_POLLING: "true"
+    volumes:
+      - ./backend:/app
+    ports:
+      - "8000:8000"
+
+  frontend:
+    build:
+      context: ./frontend
+      target: dev
+    volumes:
+      - ./frontend:/app
+      # Keep the image's Linux node_modules instead of the host's.
+      - /app/node_modules
+      - /app/.angular
+    ports:
+      - "4200:4200"
+    depends_on:
+      - backend
