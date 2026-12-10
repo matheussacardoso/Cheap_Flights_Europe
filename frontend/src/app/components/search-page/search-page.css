@@ -54,9 +54,14 @@ form {
   grid-template-columns: repeat(auto-fit, minmax(var(--field-min-width-wide), 1fr));
 }
 
-/* The search button spans the row, as the one main action. */
+/* The search button spans the row, as the one main action: gold, like a star to follow. */
 .submit {
+  --mat-button-filled-container-color: var(--color-gold-on-primary);
+  --mat-button-filled-label-text-color: var(--color-night);
+  --mat-button-filled-state-layer-color: var(--color-night);
+
   grid-column: 1 / -1;
+  font-weight: bold;
   height: 48px;
   font-size: var(--font-size-md);
 }
@@ -78,11 +83,12 @@ form {
   font-weight: bold;
 }
 
-/* Trip type and day presets: Material toggle groups; the chosen one in night blue. */
+/* Trip type and day presets: pill toggle groups; the chosen one in night sky and gold. */
 .trip-type,
 .presets {
-  --mat-button-toggle-selected-state-background-color: var(--color-primary);
-  --mat-button-toggle-selected-state-text-color: var(--color-on-color);
+  --mat-button-toggle-shape: var(--radius-pill);
+  --mat-button-toggle-selected-state-background-color: var(--color-night);
+  --mat-button-toggle-selected-state-text-color: var(--color-gold-on-primary);
 
   align-self: flex-start;
   flex-wrap: wrap;

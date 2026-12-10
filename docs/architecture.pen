@@ -1,0 +1,1656 @@
+{
+  "version": "2.26",
+  "children": [
+    {
+      "type": "page",
+      "id": "page",
+      "name": "Page 1",
+      "children": [
+        {
+          "type": "frame",
+          "id": "h8w0s",
+          "x": 0,
+          "y": 0,
+          "name": "Architecture Diagram",
+          "clip": true,
+          "width": 1960,
+          "fill": "#0E1626",
+          "cornerRadius": 16,
+          "layout": "vertical",
+          "gap": 40,
+          "padding": 56,
+          "children": [
+            {
+              "type": "frame",
+              "id": "D7KGVr",
+              "name": "Header",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 6,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "g8NTfw",
+                  "name": "Title",
+                  "fill": "#F3EBDD",
+                  "content": "Explore with me: architecture",
+                  "fontFamily": "Cormorant Garamond",
+                  "fontSize": 44,
+                  "fontWeight": "600"
+                },
+                {
+                  "type": "text",
+                  "id": "v1gWnY",
+                  "name": "Tagline",
+                  "fill": "#D9A441",
+                  "content": "Cheap, direct Ryanair flights for long weekends, compared with Flixbus buses",
+                  "fontFamily": "Cormorant Garamond",
+                  "fontSize": 22,
+                  "fontWeight": "normal",
+                  "fontStyle": "italic"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "oP9DZ",
+              "name": "Request Flow",
+              "width": "fill_container",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "W2tsPj",
+                  "name": "Frontend",
+                  "width": 400,
+                  "fill": "#16223A",
+                  "cornerRadius": 12,
+                  "stroke": "#2C3D5E",
+                  "strokeWidth": 1,
+                  "layout": "vertical",
+                  "gap": 20,
+                  "padding": 24,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "TfXXH",
+                      "name": "Frontend Heading",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 4,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "sQPI6",
+                          "name": "Frontend Title",
+                          "fill": "#F3EBDD",
+                          "content": "Angular 22 SPA",
+                          "fontFamily": "Cormorant Garamond",
+                          "fontSize": 28,
+                          "fontWeight": "700"
+                        },
+                        {
+                          "type": "text",
+                          "id": "sdjpD",
+                          "name": "Frontend Subtitle",
+                          "fill": "#A9B4C8",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Standalone, zoneless, signals · Angular Material M3",
+                          "fontFamily": "Source Sans 3",
+                          "fontSize": 13,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "FG083",
+                      "name": "Pages (lazy-loaded) Group",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 8,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "r3EMS",
+                          "name": "Pages (lazy-loaded) Label",
+                          "fill": "#D9A441",
+                          "content": "PAGES (LAZY-LOADED)",
+                          "fontFamily": "Source Sans 3",
+                          "fontSize": 11,
+                          "fontWeight": "700",
+                          "letterSpacing": 1.5
+                        },
+                        {
+                          "type": "frame",
+                          "id": "VXZ0k",
+                          "name": "RoutesPage  / Item",
+                          "width": "fill_container",
+                          "fill": "#1D2B47",
+                          "cornerRadius": 8,
+                          "layout": "vertical",
+                          "gap": 2,
+                          "padding": [
+                            10,
+                            12
+                          ],
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "yp6sc",
+                              "name": "RoutesPage  / Name",
+                              "fill": "#F3EBDD",
+                              "content": "RoutesPage  /",
+                              "fontFamily": "JetBrains Mono",
+                              "fontSize": 13,
+                              "fontWeight": "600"
+                            },
+                            {
+                              "type": "text",
+                              "id": "fpYZK",
+                              "name": "RoutesPage  / Desc",
+                              "fill": "#A9B4C8",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "Full-screen map + sidebar: pick the trip",
+                              "lineHeight": 1.35,
+                              "fontFamily": "Source Sans 3",
+                              "fontSize": 12,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "uu414",
+                          "name": "SearchPage  /search Item",
+                          "width": "fill_container",
+                          "fill": "#1D2B47",
+                          "cornerRadius": 8,
+                          "layout": "vertical",
+                          "gap": 2,
+                          "padding": [
+                            10,
+                            12
+                          ],
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "CF1uJ",
+                              "name": "SearchPage  /search Name",
+                              "fill": "#F3EBDD",
+                              "content": "SearchPage  /search",
+                              "fontFamily": "JetBrains Mono",
+                              "fontSize": 13,
+                              "fontWeight": "600"
+                            },
+                            {
+                              "type": "text",
+                              "id": "gWr1B",
+                              "name": "SearchPage  /search Desc",
+                              "fill": "#A9B4C8",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "Dates, weekday presets, price search",
+                              "lineHeight": 1.35,
+                              "fontFamily": "Source Sans 3",
+                              "fontSize": 12,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "xtjHp",
+                          "name": "FlightResultsPage · TripResultsPage Item",
+                          "width": "fill_container",
+                          "fill": "#1D2B47",
+                          "cornerRadius": 8,
+                          "layout": "vertical",
+                          "gap": 2,
+                          "padding": [
+                            10,
+                            12
+                          ],
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "F7NlE7",
+                              "name": "FlightResultsPage · TripResultsPage Name",
+                              "fill": "#F3EBDD",
+                              "content": "FlightResultsPage · TripResultsPage",
+                              "fontFamily": "JetBrains Mono",
+                              "fontSize": 13,
+                              "fontWeight": "600"
+                            },
+                            {
+                              "type": "text",
+                              "id": "qn5Lt",
+                              "name": "FlightResultsPage · TripResultsPage Desc",
+                              "fill": "#A9B4C8",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "One-way fares · plane vs bus per week",
+                              "lineHeight": 1.35,
+                              "fontFamily": "Source Sans 3",
+                              "fontSize": 12,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "tmRse",
+                      "name": "Signal stores Group",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 8,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "ylJCD",
+                          "name": "Signal stores Label",
+                          "fill": "#D9A441",
+                          "content": "SIGNAL STORES",
+                          "fontFamily": "Source Sans 3",
+                          "fontSize": 11,
+                          "fontWeight": "700",
+                          "letterSpacing": 1.5
+                        },
+                        {
+                          "type": "frame",
+                          "id": "OknC8",
+                          "name": "TripSelection Item",
+                          "width": "fill_container",
+                          "fill": "#1D2B47",
+                          "cornerRadius": 8,
+                          "layout": "vertical",
+                          "gap": 2,
+                          "padding": [
+                            10,
+                            12
+                          ],
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "ZASx8",
+                              "name": "TripSelection Name",
+                              "fill": "#F3EBDD",
+                              "content": "TripSelection",
+                              "fontFamily": "JetBrains Mono",
+                              "fontSize": 13,
+                              "fontWeight": "600"
+                            },
+                            {
+                              "type": "text",
+                              "id": "Nnswt",
+                              "name": "TripSelection Desc",
+                              "fill": "#A9B4C8",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "Origins (1–3) → destination or country; synced to the URL",
+                              "lineHeight": 1.35,
+                              "fontFamily": "Source Sans 3",
+                              "fontSize": 12,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "F2pCw",
+                          "name": "SearchResults · BusAvailability Item",
+                          "width": "fill_container",
+                          "fill": "#1D2B47",
+                          "cornerRadius": 8,
+                          "layout": "vertical",
+                          "gap": 2,
+                          "padding": [
+                            10,
+                            12
+                          ],
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "YK3oV",
+                              "name": "SearchResults · BusAvailability Name",
+                              "fill": "#F3EBDD",
+                              "content": "SearchResults · BusAvailability",
+                              "fontFamily": "JetBrains Mono",
+                              "fontSize": 13,
+                              "fontWeight": "600"
+                            },
+                            {
+                              "type": "text",
+                              "id": "xUNDa",
+                              "name": "SearchResults · BusAvailability Desc",
+                              "fill": "#A9B4C8",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "Last search in memory · airport ↔ Flixbus city links",
+                              "lineHeight": 1.35,
+                              "fontFamily": "Source Sans 3",
+                              "fontSize": 12,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "gESd9",
+                          "name": "SavedRoutes Item",
+                          "width": "fill_container",
+                          "fill": "#1D2B47",
+                          "cornerRadius": 8,
+                          "layout": "vertical",
+                          "gap": 2,
+                          "padding": [
+                            10,
+                            12
+                          ],
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "l6fOHR",
+                              "name": "SavedRoutes Name",
+                              "fill": "#F3EBDD",
+                              "content": "SavedRoutes",
+                              "fontFamily": "JetBrains Mono",
+                              "fontSize": 13,
+                              "fontWeight": "600"
+                            },
+                            {
+                              "type": "text",
+                              "id": "nrJqv",
+                              "name": "SavedRoutes Desc",
+                              "fill": "#A9B4C8",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "Saved trips in localStorage (BROWSER_STORAGE)",
+                              "lineHeight": 1.35,
+                              "fontFamily": "Source Sans 3",
+                              "fontSize": 12,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "g8np9",
+                      "name": "HTTP clients Group",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 8,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "Auzxw",
+                          "name": "HTTP clients Label",
+                          "fill": "#D9A441",
+                          "content": "HTTP CLIENTS",
+                          "fontFamily": "Source Sans 3",
+                          "fontSize": 11,
+                          "fontWeight": "700",
+                          "letterSpacing": 1.5
+                        },
+                        {
+                          "type": "frame",
+                          "id": "ELOhG",
+                          "name": "FlightHttpClient · NetworkHttpClient Item",
+                          "width": "fill_container",
+                          "fill": "#1D2B47",
+                          "cornerRadius": 8,
+                          "layout": "vertical",
+                          "gap": 2,
+                          "padding": [
+                            10,
+                            12
+                          ],
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "FxV7V",
+                              "name": "FlightHttpClient · NetworkHttpClient Name",
+                              "fill": "#F3EBDD",
+                              "content": "FlightHttpClient · NetworkHttpClient",
+                              "fontFamily": "JetBrains Mono",
+                              "fontSize": 13,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "sI24F",
+                          "name": "BusHttpClient · BusNetworkHttpClient Item",
+                          "width": "fill_container",
+                          "fill": "#1D2B47",
+                          "cornerRadius": 8,
+                          "layout": "vertical",
+                          "gap": 2,
+                          "padding": [
+                            10,
+                            12
+                          ],
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "NjRv4",
+                              "name": "BusHttpClient · BusNetworkHttpClient Name",
+                              "fill": "#F3EBDD",
+                              "content": "BusHttpClient · BusNetworkHttpClient",
+                              "fontFamily": "JetBrains Mono",
+                              "fontSize": 13,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "H1Kat",
+                      "name": "TripMap Item",
+                      "width": "fill_container",
+                      "fill": "#1D2B47",
+                      "cornerRadius": 8,
+                      "layout": "vertical",
+                      "gap": 2,
+                      "padding": [
+                        10,
+                        12
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "LsL55",
+                          "name": "TripMap Name",
+                          "fill": "#F3EBDD",
+                          "content": "TripMap",
+                          "fontFamily": "JetBrains Mono",
+                          "fontSize": 13,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "text",
+                          "id": "yTg3K",
+                          "name": "TripMap Desc",
+                          "fill": "#A9B4C8",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "d3-geo SVG + d3-zoom, shapes from maps/europe.json",
+                          "lineHeight": 1.35,
+                          "fontFamily": "Source Sans 3",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "AxX5S",
+                  "name": "Browser to Proxy",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 8,
+                  "padding": [
+                    0,
+                    8
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "nTgJ6",
+                      "name": "Browser to Proxy Label",
+                      "fill": "#A9B4C8",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "GET /api/*\nsnake_case params",
+                      "lineHeight": 1.4,
+                      "textAlign": "center",
+                      "fontFamily": "JetBrains Mono",
+                      "fontSize": 11,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "path",
+                      "id": "w9HC1",
+                      "name": "Browser to Proxy Arrow",
+                      "geometry": "M0 8h98m-8-6l8 6-8 6",
+                      "viewBox": [
+                        0,
+                        0,
+                        100,
+                        16
+                      ],
+                      "width": 100,
+                      "height": 16,
+                      "stroke": "#D9A441",
+                      "strokeWidth": 2,
+                      "strokeLinejoin": "round",
+                      "strokeLinecap": "round"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "k2yi4v",
+                  "name": "Proxy",
+                  "width": 240,
+                  "fill": "#16223A",
+                  "cornerRadius": 12,
+                  "stroke": "#2C3D5E",
+                  "strokeWidth": 1,
+                  "layout": "vertical",
+                  "gap": 20,
+                  "padding": 24,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "iUeAk",
+                      "name": "Proxy Heading",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 4,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "qb9xK",
+                          "name": "Proxy Title",
+                          "fill": "#F3EBDD",
+                          "content": "nginx",
+                          "fontFamily": "Cormorant Garamond",
+                          "fontSize": 28,
+                          "fontWeight": "700"
+                        },
+                        {
+                          "type": "text",
+                          "id": "Fyu5i",
+                          "name": "Proxy Subtitle",
+                          "fill": "#A9B4C8",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Frontend image, non-root, :8080",
+                          "fontFamily": "Source Sans 3",
+                          "fontSize": 13,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "BDhWf",
+                      "name": "Static SPA Item",
+                      "width": "fill_container",
+                      "fill": "#1D2B47",
+                      "cornerRadius": 8,
+                      "layout": "vertical",
+                      "gap": 2,
+                      "padding": [
+                        10,
+                        12
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "R87sn",
+                          "name": "Static SPA Name",
+                          "fill": "#F3EBDD",
+                          "content": "Static SPA",
+                          "fontFamily": "JetBrains Mono",
+                          "fontSize": 13,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "text",
+                          "id": "wHfkT",
+                          "name": "Static SPA Desc",
+                          "fill": "#A9B4C8",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Built Angular app, SPA fallback to index.html",
+                          "lineHeight": 1.35,
+                          "fontFamily": "Source Sans 3",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "HLOk1",
+                      "name": "/api/ → backend:8000 Item",
+                      "width": "fill_container",
+                      "fill": "#1D2B47",
+                      "cornerRadius": 8,
+                      "layout": "vertical",
+                      "gap": 2,
+                      "padding": [
+                        10,
+                        12
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "aoDBS",
+                          "name": "/api/ → backend:8000 Name",
+                          "fill": "#F3EBDD",
+                          "content": "/api/ → backend:8000",
+                          "fontFamily": "JetBrains Mono",
+                          "fontSize": 13,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "text",
+                          "id": "An7NV",
+                          "name": "/api/ → backend:8000 Desc",
+                          "fill": "#A9B4C8",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "BACKEND_URL env",
+                          "lineHeight": 1.35,
+                          "fontFamily": "Source Sans 3",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "DgFFg",
+                      "name": "/healthz Item",
+                      "width": "fill_container",
+                      "fill": "#1D2B47",
+                      "cornerRadius": 8,
+                      "layout": "vertical",
+                      "gap": 2,
+                      "padding": [
+                        10,
+                        12
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "ghATi",
+                          "name": "/healthz Name",
+                          "fill": "#F3EBDD",
+                          "content": "/healthz",
+                          "fontFamily": "JetBrains Mono",
+                          "fontSize": 13,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "yFHLZ",
+                  "name": "Proxy to Backend",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 8,
+                  "padding": [
+                    0,
+                    8
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "cF235",
+                      "name": "Proxy to Backend Label",
+                      "fill": "#A9B4C8",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "JSON\ncamelCase",
+                      "lineHeight": 1.4,
+                      "textAlign": "center",
+                      "fontFamily": "JetBrains Mono",
+                      "fontSize": 11,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "path",
+                      "id": "cCNAR",
+                      "name": "Proxy to Backend Arrow",
+                      "geometry": "M0 8h98m-8-6l8 6-8 6",
+                      "viewBox": [
+                        0,
+                        0,
+                        100,
+                        16
+                      ],
+                      "width": 100,
+                      "height": 16,
+                      "stroke": "#D9A441",
+                      "strokeWidth": 2,
+                      "strokeLinejoin": "round",
+                      "strokeLinecap": "round"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "qXWz8",
+                  "name": "Backend",
+                  "width": 440,
+                  "fill": "#16223A",
+                  "cornerRadius": 12,
+                  "stroke": "#2C3D5E",
+                  "strokeWidth": 1,
+                  "layout": "vertical",
+                  "gap": 20,
+                  "padding": 24,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "I4O3zi",
+                      "name": "Backend Heading",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 4,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "X520R",
+                          "name": "Backend Title",
+                          "fill": "#F3EBDD",
+                          "content": "FastAPI",
+                          "fontFamily": "Cormorant Garamond",
+                          "fontSize": 28,
+                          "fontWeight": "700"
+                        },
+                        {
+                          "type": "text",
+                          "id": "Asqqz",
+                          "name": "Backend Subtitle",
+                          "fill": "#A9B4C8",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Python 3.12 · gunicorn + uvicorn workers · routes → dependencies → services",
+                          "fontFamily": "Source Sans 3",
+                          "fontSize": 13,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "Jm6Xg",
+                      "name": "Routes Group",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 8,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "Hhd6y",
+                          "name": "Routes Label",
+                          "fill": "#D9A441",
+                          "content": "ROUTES",
+                          "fontFamily": "Source Sans 3",
+                          "fontSize": 11,
+                          "fontWeight": "700",
+                          "letterSpacing": 1.5
+                        },
+                        {
+                          "type": "frame",
+                          "id": "pKIrr",
+                          "name": "/flights/cheapest · /flights/trips Item",
+                          "width": "fill_container",
+                          "fill": "#1D2B47",
+                          "cornerRadius": 8,
+                          "layout": "vertical",
+                          "gap": 2,
+                          "padding": [
+                            10,
+                            12
+                          ],
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "s0E3h",
+                              "name": "/flights/cheapest · /flights/trips Name",
+                              "fill": "#F3EBDD",
+                              "content": "/flights/cheapest · /flights/trips",
+                              "fontFamily": "JetBrains Mono",
+                              "fontSize": 13,
+                              "fontWeight": "600"
+                            },
+                            {
+                              "type": "text",
+                              "id": "J9sEJ",
+                              "name": "/flights/cheapest · /flights/trips Desc",
+                              "fill": "#A9B4C8",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "One-way fares · round trips on set weekdays (≤ 92 days)",
+                              "lineHeight": 1.35,
+                              "fontFamily": "Source Sans 3",
+                              "fontSize": 12,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "G4HI7K",
+                          "name": "/network/airports · /network/routes Item",
+                          "width": "fill_container",
+                          "fill": "#1D2B47",
+                          "cornerRadius": 8,
+                          "layout": "vertical",
+                          "gap": 2,
+                          "padding": [
+                            10,
+                            12
+                          ],
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "gBP6f",
+                              "name": "/network/airports · /network/routes Name",
+                              "fill": "#F3EBDD",
+                              "content": "/network/airports · /network/routes",
+                              "fontFamily": "JetBrains Mono",
+                              "fontSize": 13,
+                              "fontWeight": "600"
+                            },
+                            {
+                              "type": "text",
+                              "id": "GzeZL",
+                              "name": "/network/airports · /network/routes Desc",
+                              "fill": "#A9B4C8",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "Active airports, direct routes per airport",
+                              "lineHeight": 1.35,
+                              "fontFamily": "Source Sans 3",
+                              "fontSize": 12,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "oU0rS",
+                          "name": "/bus/cities · routes · cheapest · trips Item",
+                          "width": "fill_container",
+                          "fill": "#1D2B47",
+                          "cornerRadius": 8,
+                          "layout": "vertical",
+                          "gap": 2,
+                          "padding": [
+                            10,
+                            12
+                          ],
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "y0sqTi",
+                              "name": "/bus/cities · routes · cheapest · trips Name",
+                              "fill": "#F3EBDD",
+                              "content": "/bus/cities · routes · cheapest · trips",
+                              "fontFamily": "JetBrains Mono",
+                              "fontSize": 13,
+                              "fontWeight": "600"
+                            },
+                            {
+                              "type": "text",
+                              "id": "hfzfO",
+                              "name": "/bus/cities · routes · cheapest · trips Desc",
+                              "fill": "#A9B4C8",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "Flixbus cities, reachable cities, rides, round trips",
+                              "lineHeight": 1.35,
+                              "fontFamily": "Source Sans 3",
+                              "fontSize": 12,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "KtpBw",
+                          "name": "/bus/airport-cities · /health Item",
+                          "width": "fill_container",
+                          "fill": "#1D2B47",
+                          "cornerRadius": 8,
+                          "layout": "vertical",
+                          "gap": 2,
+                          "padding": [
+                            10,
+                            12
+                          ],
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "Y1MVdA",
+                              "name": "/bus/airport-cities · /health Name",
+                              "fill": "#F3EBDD",
+                              "content": "/bus/airport-cities · /health",
+                              "fontFamily": "JetBrains Mono",
+                              "fontSize": 13,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "guuch",
+                      "name": "Services Group",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 8,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "PA0c7",
+                          "name": "Services Label",
+                          "fill": "#D9A441",
+                          "content": "SERVICES",
+                          "fontFamily": "Source Sans 3",
+                          "fontSize": 11,
+                          "fontWeight": "700",
+                          "letterSpacing": 1.5
+                        },
+                        {
+                          "type": "frame",
+                          "id": "lPOV2",
+                          "name": "FlightService Item",
+                          "width": "fill_container",
+                          "fill": "#1D2B47",
+                          "cornerRadius": 8,
+                          "layout": "vertical",
+                          "gap": 2,
+                          "padding": [
+                            10,
+                            12
+                          ],
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "JbaGN",
+                              "name": "FlightService Name",
+                              "fill": "#F3EBDD",
+                              "content": "FlightService",
+                              "fontFamily": "JetBrains Mono",
+                              "fontSize": 13,
+                              "fontWeight": "600"
+                            },
+                            {
+                              "type": "text",
+                              "id": "EvwV6",
+                              "name": "FlightService Desc",
+                              "fill": "#A9B4C8",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "Sync, small thread pool; open-jaw trips from one-way fares",
+                              "lineHeight": 1.35,
+                              "fontFamily": "Source Sans 3",
+                              "fontSize": 12,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "UXbL9",
+                          "name": "NetworkService Item",
+                          "width": "fill_container",
+                          "fill": "#1D2B47",
+                          "cornerRadius": 8,
+                          "layout": "vertical",
+                          "gap": 2,
+                          "padding": [
+                            10,
+                            12
+                          ],
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "jtYV6",
+                              "name": "NetworkService Name",
+                              "fill": "#F3EBDD",
+                              "content": "NetworkService",
+                              "fontFamily": "JetBrains Mono",
+                              "fontSize": 13,
+                              "fontWeight": "600"
+                            },
+                            {
+                              "type": "text",
+                              "id": "yazXl",
+                              "name": "NetworkService Desc",
+                              "fill": "#A9B4C8",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "Async httpx client, in-memory TTL cache",
+                              "lineHeight": 1.35,
+                              "fontFamily": "Source Sans 3",
+                              "fontSize": 12,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "iyi8N",
+                          "name": "BusNetworkService · BusService Item",
+                          "width": "fill_container",
+                          "fill": "#1D2B47",
+                          "cornerRadius": 8,
+                          "layout": "vertical",
+                          "gap": 2,
+                          "padding": [
+                            10,
+                            12
+                          ],
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "qpeJi",
+                              "name": "BusNetworkService · BusService Name",
+                              "fill": "#F3EBDD",
+                              "content": "BusNetworkService · BusService",
+                              "fontFamily": "JetBrains Mono",
+                              "fontSize": 13,
+                              "fontWeight": "600"
+                            },
+                            {
+                              "type": "text",
+                              "id": "jiEoh",
+                              "name": "BusNetworkService · BusService Desc",
+                              "fill": "#A9B4C8",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "Async httpx client, TTL cache, fare-query cap (422)",
+                              "lineHeight": 1.35,
+                              "fontFamily": "Source Sans 3",
+                              "fontSize": 12,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "sEDxj",
+                          "name": "AirportCityService Item",
+                          "width": "fill_container",
+                          "fill": "#1D2B47",
+                          "cornerRadius": 8,
+                          "layout": "vertical",
+                          "gap": 2,
+                          "padding": [
+                            10,
+                            12
+                          ],
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "G6AnZh",
+                              "name": "AirportCityService Name",
+                              "fill": "#F3EBDD",
+                              "content": "AirportCityService",
+                              "fontFamily": "JetBrains Mono",
+                              "fontSize": 13,
+                              "fontWeight": "600"
+                            },
+                            {
+                              "type": "text",
+                              "id": "NWdhk",
+                              "name": "AirportCityService Desc",
+                              "fill": "#A9B4C8",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "Matches each airport to a Flixbus city by name or distance",
+                              "lineHeight": 1.35,
+                              "fontFamily": "Source Sans 3",
+                              "fontSize": 12,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "z1taoy",
+                      "name": "Core Group",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 8,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "pgDNY",
+                          "name": "Core Label",
+                          "fill": "#D9A441",
+                          "content": "CORE",
+                          "fontFamily": "Source Sans 3",
+                          "fontSize": 11,
+                          "fontWeight": "700",
+                          "letterSpacing": 1.5
+                        },
+                        {
+                          "type": "frame",
+                          "id": "ilN4B",
+                          "name": "Settings · logging · exceptions Item",
+                          "width": "fill_container",
+                          "fill": "#1D2B47",
+                          "cornerRadius": 8,
+                          "layout": "vertical",
+                          "gap": 2,
+                          "padding": [
+                            10,
+                            12
+                          ],
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "kC0Bw",
+                              "name": "Settings · logging · exceptions Name",
+                              "fill": "#F3EBDD",
+                              "content": "Settings · logging · exceptions",
+                              "fontFamily": "JetBrains Mono",
+                              "fontSize": 13,
+                              "fontWeight": "600"
+                            },
+                            {
+                              "type": "text",
+                              "id": "X7z8M7",
+                              "name": "Settings · logging · exceptions Desc",
+                              "fill": "#A9B4C8",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "request_id per request; domain errors → HTTP (502 upstream)",
+                              "lineHeight": 1.35,
+                              "fontFamily": "Source Sans 3",
+                              "fontSize": 12,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "TXyYp",
+                  "name": "Backend to External",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 8,
+                  "padding": [
+                    0,
+                    8
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "D56gG",
+                      "name": "Backend to External Label",
+                      "fill": "#A9B4C8",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "HTTPS\nupstream APIs",
+                      "lineHeight": 1.4,
+                      "textAlign": "center",
+                      "fontFamily": "JetBrains Mono",
+                      "fontSize": 11,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "path",
+                      "id": "v0bzVw",
+                      "name": "Backend to External Arrow",
+                      "geometry": "M0 8h98m-8-6l8 6-8 6",
+                      "viewBox": [
+                        0,
+                        0,
+                        100,
+                        16
+                      ],
+                      "width": 100,
+                      "height": 16,
+                      "stroke": "#D9A441",
+                      "strokeWidth": 2,
+                      "strokeLinejoin": "round",
+                      "strokeLinecap": "round"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "O5O4ly",
+                  "name": "External",
+                  "width": 300,
+                  "fill": "#16223A",
+                  "cornerRadius": 12,
+                  "stroke": "#A9B4C8",
+                  "strokeWidth": 1,
+                  "strokeDash": [
+                    6,
+                    4
+                  ],
+                  "layout": "vertical",
+                  "gap": 20,
+                  "padding": 24,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "vhodZ",
+                      "name": "External Heading",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 4,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "POgMO",
+                          "name": "External Title",
+                          "fill": "#F3EBDD",
+                          "content": "External data",
+                          "fontFamily": "Cormorant Garamond",
+                          "fontSize": 28,
+                          "fontWeight": "700"
+                        },
+                        {
+                          "type": "text",
+                          "id": "G1F6wB",
+                          "name": "External Subtitle",
+                          "fill": "#A9B4C8",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Third-party sources, none of them official APIs",
+                          "fontFamily": "Source Sans 3",
+                          "fontSize": 13,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "W0FGi",
+                      "name": "ryanair-py Item",
+                      "width": "fill_container",
+                      "fill": "#1D2B47",
+                      "cornerRadius": 8,
+                      "layout": "vertical",
+                      "gap": 2,
+                      "padding": [
+                        10,
+                        12
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "Pa5aA",
+                          "name": "ryanair-py Name",
+                          "fill": "#F3EBDD",
+                          "content": "ryanair-py",
+                          "fontFamily": "JetBrains Mono",
+                          "fontSize": 13,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "text",
+                          "id": "DTI5g",
+                          "name": "ryanair-py Desc",
+                          "fill": "#A9B4C8",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Ryanair fares: one-way and round trip",
+                          "lineHeight": 1.35,
+                          "fontFamily": "Source Sans 3",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "K5eKrk",
+                      "name": "Ryanair website API Item",
+                      "width": "fill_container",
+                      "fill": "#1D2B47",
+                      "cornerRadius": 8,
+                      "layout": "vertical",
+                      "gap": 2,
+                      "padding": [
+                        10,
+                        12
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "z7tQc",
+                          "name": "Ryanair website API Name",
+                          "fill": "#F3EBDD",
+                          "content": "Ryanair website API",
+                          "fontFamily": "JetBrains Mono",
+                          "fontSize": 13,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "text",
+                          "id": "A9lws",
+                          "name": "Ryanair website API Desc",
+                          "fill": "#A9B4C8",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Airports and direct routes (unofficial)",
+                          "lineHeight": 1.35,
+                          "fontFamily": "Source Sans 3",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "G1fpW",
+                      "name": "Flixbus global API Item",
+                      "width": "fill_container",
+                      "fill": "#1D2B47",
+                      "cornerRadius": 8,
+                      "layout": "vertical",
+                      "gap": 2,
+                      "padding": [
+                        10,
+                        12
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "U6HoRT",
+                          "name": "Flixbus global API Name",
+                          "fill": "#F3EBDD",
+                          "content": "Flixbus global API",
+                          "fontFamily": "JetBrains Mono",
+                          "fontSize": 13,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "text",
+                          "id": "EIKBn",
+                          "name": "Flixbus global API Desc",
+                          "fill": "#A9B4C8",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "global.api.flixbus.com: cities, routes, fares (unofficial)",
+                          "lineHeight": 1.35,
+                          "fontFamily": "Source Sans 3",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "MLZOD",
+              "name": "Build and Deploy",
+              "width": "fill_container",
+              "cornerRadius": 12,
+              "stroke": "#2C3D5E",
+              "strokeWidth": 1,
+              "layout": "vertical",
+              "gap": 16,
+              "padding": 24,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "qsWK0",
+                  "name": "Deploy Title",
+                  "fill": "#F3EBDD",
+                  "content": "Build and deploy",
+                  "fontFamily": "Cormorant Garamond",
+                  "fontSize": 26,
+                  "fontWeight": "700"
+                },
+                {
+                  "type": "frame",
+                  "id": "HdcoS",
+                  "name": "Deploy Steps",
+                  "width": "fill_container",
+                  "gap": 16,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "L6Osk",
+                      "name": "Pull request Item",
+                      "width": "fill_container",
+                      "fill": "#1D2B47",
+                      "cornerRadius": 8,
+                      "layout": "vertical",
+                      "gap": 2,
+                      "padding": [
+                        10,
+                        12
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "o67AsC",
+                          "name": "Pull request Name",
+                          "fill": "#F3EBDD",
+                          "content": "Pull request",
+                          "fontFamily": "JetBrains Mono",
+                          "fontSize": 13,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "text",
+                          "id": "u9iEP",
+                          "name": "Pull request Desc",
+                          "fill": "#A9B4C8",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "ci.yml: ruff, pytest, ng lint, prettier, Vitest, build",
+                          "lineHeight": 1.35,
+                          "fontFamily": "Source Sans 3",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "path",
+                      "id": "YPVsl",
+                      "name": "Deploy Arrow 1",
+                      "geometry": "M0 8h46m-8-6l8 6-8 6",
+                      "viewBox": [
+                        0,
+                        0,
+                        48,
+                        16
+                      ],
+                      "width": 48,
+                      "height": 16,
+                      "stroke": "#D9A441",
+                      "strokeWidth": 2,
+                      "strokeLinejoin": "round",
+                      "strokeLinecap": "round"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "ONenC",
+                      "name": "Push to main / v*.*.* tag Item",
+                      "width": "fill_container",
+                      "fill": "#1D2B47",
+                      "cornerRadius": 8,
+                      "layout": "vertical",
+                      "gap": 2,
+                      "padding": [
+                        10,
+                        12
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "szoXE",
+                          "name": "Push to main / v*.*.* tag Name",
+                          "fill": "#F3EBDD",
+                          "content": "Push to main / v*.*.* tag",
+                          "fontFamily": "JetBrains Mono",
+                          "fontSize": 13,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "text",
+                          "id": "ijtiS",
+                          "name": "Push to main / v*.*.* tag Desc",
+                          "fill": "#A9B4C8",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "release.yml runs CI, then builds both images",
+                          "lineHeight": 1.35,
+                          "fontFamily": "Source Sans 3",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "path",
+                      "id": "Z6kgQb",
+                      "name": "Deploy Arrow 2",
+                      "geometry": "M0 8h46m-8-6l8 6-8 6",
+                      "viewBox": [
+                        0,
+                        0,
+                        48,
+                        16
+                      ],
+                      "width": 48,
+                      "height": 16,
+                      "stroke": "#D9A441",
+                      "strokeWidth": 2,
+                      "strokeLinejoin": "round",
+                      "strokeLinecap": "round"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "XgKkZ",
+                      "name": "GHCR Item",
+                      "width": "fill_container",
+                      "fill": "#1D2B47",
+                      "cornerRadius": 8,
+                      "layout": "vertical",
+                      "gap": 2,
+                      "padding": [
+                        10,
+                        12
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "lS8XT",
+                          "name": "GHCR Name",
+                          "fill": "#F3EBDD",
+                          "content": "GHCR",
+                          "fontFamily": "JetBrains Mono",
+                          "fontSize": 13,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "text",
+                          "id": "gnUxl",
+                          "name": "GHCR Desc",
+                          "fill": "#A9B4C8",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "backend and frontend images",
+                          "lineHeight": 1.35,
+                          "fontFamily": "Source Sans 3",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "path",
+                      "id": "F1KVwM",
+                      "name": "Deploy Arrow 3",
+                      "geometry": "M0 8h46m-8-6l8 6-8 6",
+                      "viewBox": [
+                        0,
+                        0,
+                        48,
+                        16
+                      ],
+                      "width": 48,
+                      "height": 16,
+                      "stroke": "#D9A441",
+                      "strokeWidth": 2,
+                      "strokeLinejoin": "round",
+                      "strokeLinecap": "round"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "lzqSC",
+                      "name": "docker compose Item",
+                      "width": "fill_container",
+                      "fill": "#1D2B47",
+                      "cornerRadius": 8,
+                      "layout": "vertical",
+                      "gap": 2,
+                      "padding": [
+                        10,
+                        12
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "pnJRb",
+                          "name": "docker compose Name",
+                          "fill": "#F3EBDD",
+                          "content": "docker compose",
+                          "fontFamily": "JetBrains Mono",
+                          "fontSize": 13,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "text",
+                          "id": "fAs1M",
+                          "name": "docker compose Desc",
+                          "fill": "#A9B4C8",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "nginx :8080 → backend :8000 (compose.dev.yaml for development)",
+                          "lineHeight": 1.35,
+                          "fontFamily": "Source Sans 3",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "fileToken": "2e4a146e-25da-47c5-891b-9d24cfacc0b4"
+}

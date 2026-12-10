@@ -1,6 +1,6 @@
-/* The night-blue toolbar: brand on the left, then the pages. */
+/* The night-sky toolbar: brand on the left, then the pages. It runs on into the pages' hero. */
 .nav-bar {
-  --mat-toolbar-container-background-color: var(--color-primary);
+  --mat-toolbar-container-background-color: var(--color-night);
   --mat-toolbar-container-text-color: var(--color-on-color);
   --mat-toolbar-standard-height: var(--nav-height);
   --mat-toolbar-mobile-height: var(--nav-height);
@@ -53,9 +53,9 @@
   outline: var(--focus-width) solid var(--color-on-color);
 }
 
-/* The current page: a gold tab, not just a color change. */
+/* The current page: a gold pill, not just a color change. */
 .links a.is-active {
-  --mat-button-text-label-text-color: var(--color-primary);
+  --mat-button-text-label-text-color: var(--color-night);
 
   background-color: var(--color-gold-on-primary);
   font-weight: bold;

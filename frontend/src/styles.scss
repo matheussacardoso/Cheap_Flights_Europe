@@ -7,6 +7,8 @@
  */
 html {
   color-scheme: light;
+  // The comment inside the map makes Prettier mis-indent the typography block.
+  // prettier-ignore
   @include mat.theme(
     (
       color: (
@@ -75,6 +77,8 @@ html {
   --field-min-width: 200px;
   /* Fields whose options are long, e.g. "Thu 19 Nov → Mon 23 Nov 2026". */
   --field-min-width-wide: 280px;
+  /* Result cards (one per week): two side by side in the page's card on desktop. */
+  --card-min-width: 320px;
   --nav-height: 64px;
   --sidebar-width: 380px;
   /* Phones: the map's height under the sidebar, and the most a sidebar list may take. */
@@ -89,6 +93,7 @@ html {
   --font-size-md: 16px;
   --font-size-lg: 24px;
   --font-size-xl: 32px;
+  --font-size-hero: clamp(40px, 6vw, 72px);
   --line-height-label: 1.25;
 
   /* Color, from the Material theme above */
@@ -111,6 +116,19 @@ html {
   --color-danger: var(--mat-sys-error);
   --color-focus: var(--mat-sys-primary);
 
+  /* Desert night: the sky behind the nav bar and page titles, and the warm day below it. */
+  --color-night: #0e1a3a;
+  /* Moonlit cream: titles on the night sky (14:1 on --color-night). */
+  --color-on-night: #f5ebd3;
+  /* Terracotta: the "Cheapest" badge (white text, 6:1). */
+  --color-terracotta: #a6402a;
+  --color-day-sun: #f3c766;
+  --color-day-sand: #f8e3b0;
+  /* Shades over the hero image, so the title keeps its contrast on any part of the sky. */
+  --color-hero-shade-strong: rgb(14 26 58 / 0.8);
+  --color-hero-shade-light: rgb(14 26 58 / 0.25);
+  --hero-image: url('/images/desert-night.jpg');
+
   /* Map: a sand-coloured Europe on a calm sea. Dots and lines meet 3:1 on the land. */
   --color-map-sea: #dce6ea;
   --color-map-land: #f4e7c8;
@@ -129,7 +147,11 @@ html {
   /* Shape */
   --radius-sm: 4px;
   --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
   --radius-round: 50%;
+  /* How far a page's card rises over the night hero. */
+  --hero-overlap: 64px;
   --shadow-card: var(--mat-sys-level2);
 
   /* Focus and layering */
@@ -189,6 +211,63 @@ h1 {
   font-size: 20px;
   font-style: italic;
   color: var(--color-gold);
+}
+
+/*
+ * Desert night pages (Search and its results): the title on a night sky over the dunes, then the
+ * page's card rising over it, on the warm sand of the day.
+ */
+.night-page {
+  display: block;
+  min-height: calc(100dvh - var(--nav-height));
+  padding-bottom: var(--space-8);
+  background: linear-gradient(
+    var(--color-day-sun),
+    var(--color-day-sand) 40%,
+    var(--color-background)
+  );
+}
+
+.hero {
+  padding: var(--space-8) var(--space-4) calc(var(--hero-overlap) + var(--space-8));
+  text-align: center;
+  background:
+    linear-gradient(
+      var(--color-hero-shade-strong),
+      var(--color-hero-shade-light) 50%,
+      var(--color-hero-shade-strong)
+    ),
+    var(--hero-image) center 70% / cover no-repeat,
+    var(--color-night);
+}
+
+.hero h1 {
+  margin: 0 0 var(--space-6);
+  font-size: var(--font-size-hero);
+  font-weight: 600;
+  color: var(--color-on-night);
+}
+
+.hero .tagline {
+  margin: calc(-1 * var(--space-4)) 0 0;
+  font-size: var(--font-size-lg);
+  color: var(--color-gold-on-primary);
+}
+
+.night-page .container {
+  margin-top: calc(-1 * var(--hero-overlap));
+  border: 1px solid var(--color-gold-on-primary);
+  border-radius: var(--radius-lg);
+}
+
+@media (max-width: 768px) {
+  .hero {
+    padding-top: var(--space-6);
+  }
+
+  .hero .tagline {
+    font-size: 20px;
+  }
 }
 
 /* Material form fields fill their grid cell. */
