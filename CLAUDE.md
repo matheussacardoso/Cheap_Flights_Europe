@@ -40,6 +40,18 @@ npx prettier --write src                      # formatting (.prettierrc)
 npm run build:map                             # regenerate public/maps/europe.json (after upgrading world-atlas)
 ```
 
+### Docker and CI/CD (run from the repo root)
+
+```bash
+docker compose up --build                     # whole app on :8080 (nginx serves the SPA, proxies /api/ -> backend:8000)
+docker compose pull && docker compose up -d   # run the images published to GHCR (TAG, default latest)
+docker compose -f compose.dev.yaml up --build # dev: ng serve on :4200 + uvicorn --reload on :8000, source bind-mounted
+```
+
+- `backend/Dockerfile`: python:3.12-slim, `requirements-prod.txt` in a venv, non-root, runs `gunicorn.conf.py` with `ENVIRONMENT=production` (no docs). `frontend/Dockerfile`: Node build, then non-root nginx on 8080 with `nginx/default.conf.template` (`BACKEND_URL` env, SPA fallback, `/healthz`). Each Dockerfile also has a `dev` stage (used by `compose.dev.yaml`); it isn't the last stage, so plain builds stay production. After changing dependencies, rebuild the dev images (`--build`).
+- The frontend's API base URL comes from `src/environments/`: `environment.development.ts` (`http://127.0.0.1:8000`, `ng serve`) is swapped in by `fileReplacements`; production builds use `/api`.
+- `.github/workflows/ci.yml` runs on pull requests (and via `workflow_call`); `release.yml` runs it on pushes to `main` and `v*.*.*` tags, then pushes both images to GHCR. CI checks `ruff format --check` and `prettier --check src`, so format before pushing.
+
 ## Architecture
 
 ### Backend layering
@@ -94,7 +106,7 @@ npm run build:map                             # regenerate public/maps/europe.js
 ### Backend/frontend contract
 
 - Query parameters are **snake_case**. JSON responses are **camelCase** (via `CamelModel`). The TypeScript interfaces in the frontend services mirror the backend schemas. When you change an endpoint or schema, update both sides in the same change.
-- The frontend's API base URL is a single constant in `src/app/services/api.ts` (`http://127.0.0.1:8000`). The backend's `CORS_ORIGINS` setting must include the frontend's origin.
+- The frontend's API base URL is a single constant in `src/app/services/api.ts`, read from `src/environments/` (`http://127.0.0.1:8000` under `ng serve`, `/api` behind the Docker image's nginx proxy). In development the backend's `CORS_ORIGINS` setting must include the frontend's origin; behind the proxy it's the same origin.
 
 ### Frontend
 

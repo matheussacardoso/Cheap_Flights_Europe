@@ -7,6 +7,8 @@
  */
 html {
   color-scheme: light;
+  // The comment inside the map makes Prettier mis-indent the typography block.
+  // prettier-ignore
   @include mat.theme(
     (
       color: (
