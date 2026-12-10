@@ -1,5 +1,6 @@
 import { CurrencyPipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { MatIcon } from '@angular/material/icon';
 
 /** One way of a trip, as the cell shows it. */
 export interface LegView {
@@ -25,14 +26,20 @@ export interface SideView {
   isCheapest: boolean;
 }
 
-/** A results table cell: a round trip's total, then each way with times and duration. */
+/** One side of a week card: the way of travel and its total, then each way with times. */
 @Component({
   selector: 'app-round-trip-cell',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [CurrencyPipe],
+  imports: [CurrencyPipe, MatIcon],
   templateUrl: './round-trip-cell.html',
   styleUrl: './round-trip-cell.css',
 })
 export class RoundTripCell {
   readonly side = input.required<SideView>();
+  readonly mode = input.required<'flight' | 'bus'>();
+
+  protected readonly label = computed(() => (this.mode() === 'flight' ? 'Ryanair' : 'Flixbus'));
+  protected readonly icon = computed(() =>
+    this.mode() === 'flight' ? 'flight' : 'directions_bus',
+  );
 }

@@ -2,13 +2,6 @@
   margin-bottom: var(--space-6);
 }
 
-/* Wide tables scroll inside the card on phones instead of the page. */
-.table-scroll {
-  overflow-x: auto;
-  border: 1px solid var(--color-border-subtle);
-  border-radius: var(--radius-md);
-}
-
 /* "Ryanair is cheaper in 5 weeks, Flixbus in 3." */
 .summary,
 .bus-note {
@@ -30,19 +23,102 @@
   color: var(--color-text-muted);
 }
 
-/* The plane's time advantage, under the verdict. */
-.detail {
-  display: block;
+/* One card per week, cheapest first: as many columns as fit, one on phones. */
+.weeks {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(var(--card-min-width), 100%), 1fr));
+  gap: var(--space-6);
+  margin: var(--space-6) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.week {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-6);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+}
+
+/* The week with the cheapest trip of the search: a terracotta frame and badge. */
+.week.is-cheapest {
+  border-color: var(--color-terracotta);
+  box-shadow: 0 0 0 1px var(--color-terracotta);
+}
+
+.week-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.week-dates {
+  margin: 0;
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+  line-height: var(--line-height-label);
+}
+
+.badge {
+  flex-shrink: 0;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-terracotta);
+  color: var(--color-on-color);
+  font-size: var(--font-size-sm);
+  font-weight: bold;
+}
+
+.week-to {
+  margin: 0;
   font-size: var(--font-size-sm);
   color: var(--color-text-muted);
 }
 
-/* The week with the cheapest trip of the search: warm sand, like a found oasis. */
-.is-cheapest td {
-  background-color: var(--color-gold-subtle);
+/* Plane and bus, each on warm sand. */
+.side {
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface-muted);
 }
 
-/* The cheaper of plane and bus in a week: a bar on its left, not color alone ("Better" says it). */
-td.is-winner {
-  box-shadow: inset var(--space-1) 0 0 var(--color-primary);
+/* The cheaper of plane and bus in a week: deeper sand, a bar on its left and a terracotta total
+   (the verdict below says it in words too). */
+.side.is-winner {
+  --side-total-color: var(--color-terracotta);
+
+  background-color: var(--color-gold-subtle);
+  box-shadow: inset var(--space-1) 0 0 var(--color-terracotta);
+}
+
+.missing {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+/* "Plane cheaper by €16.90", and how much faster the plane is. */
+.verdict {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.verdict mat-icon {
+  flex-shrink: 0;
+  color: var(--color-gold);
+}
+
+.detail {
+  display: block;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
 }

@@ -2,20 +2,20 @@
 
 How the nav bar, the Routes page (map and sidebar) and the Search page behave, and the rules to keep when changing them. This is inspired by FlightConnections and Fly Where To (`references/Design Portfolio.pdf`), but kept simpler: one airline (Ryanair), direct flights only, and Europe only.
 
-The general design system (8pt spacing, tokens, accessibility) is in the root `CLAUDE.md`, under *UI/UX design system*. Everything here follows it.
+The general design system (8pt spacing, tokens, accessibility) is in the root `CLAUDE.md`, under _UI/UX design system_. Everything here follows it.
 
 ## 1. Nav bar (`components/nav-bar/`)
 
-- One `mat-toolbar` at the top of every page (inside a `<header>`), `--nav-height` tall (64px), in night blue (`--color-primary`).
+- One `mat-toolbar` at the top of every page (inside a `<header>`), `--nav-height` tall (64px), in the night sky (`--color-night`), so it runs on into the pages' hero.
 - Left: the brand, a gold compass star and "Explore with me" in the display serif, which links to Routes.
 - Right of the brand: `<nav aria-label="Main">` with two links:
 
-  | Link   | URL       | Active on                    |
-  | ------ | --------- | ---------------------------- |
-  | Routes | `/`       | `/` only (exact match)       |
+  | Link   | URL       | Active on                                        |
+  | ------ | --------- | ------------------------------------------------ |
+  | Routes | `/`       | `/` only (exact match)                           |
   | Search | `/search` | `/search`, `/search/results` and `/search/trips` |
 
-- The links are Material text buttons. The active one is a solid gold tab with night-blue text, and has `aria-current="page"`. A color change alone is not enough.
+- The links are Material text buttons. The active one is a solid gold pill with night text, and has `aria-current="page"`. A color change alone is not enough.
 - Both links keep the query params (`queryParamsHandling="preserve"`), so the chosen route follows you between pages.
 - New pages get a link here only if they are top-level. Results and detail pages live under their parent's URL, so the parent's link stays active.
 
@@ -38,20 +38,26 @@ New sidebar features (airline or country filters, for example) go in as a new se
 
 ### Search (`/search`, `components/search-page/`)
 
-A centred card (`.container`). From top to bottom:
+A _desert night_ page (`.night-page`, shared in `styles.scss` with both results pages):
+
+- **Hero** (`.hero`): the title in moonlit cream and the gold tagline, centred on the night-sky image (`public/images/desert-night.jpg`, `--hero-image`) under dark shades that keep the title's contrast.
+- **Card** (`.container`): rises `--hero-overlap` (64px) over the hero, with a thin gold border.
+- **Below:** the page fades from sunlit ochre to sand (`--color-day-sun`, `--color-day-sand`), the desert by day.
+
+In the card, from top to bottom:
 
 1. Saved routes.
 2. The From ⇄ To boxes, in a row.
-3. **Trip:** a `mat-button-toggle-group` bound to the form, *Round trip on set days* (the default) or *One way*.
+3. **Trip:** a `mat-button-toggle-group` bound to the form, _Round trip on set days_ (the default) or _One way_.
 4. **Days** (round trip only):
    - a toggle group of presets, **Thu → Mon**, **Wed → Mon**, **Fri → Tue** and **Fri → Sun**; the one matching the chosen days is selected (none when the days match no preset);
    - **Leave on** and **Come back on** `mat-select`s;
    - a live summary, e.g. "4 nights · 13 departures to compare".
 5. Dates and currency:
-   - **Round trip:** **First departure** and **Last departure** are dropdowns, not free date pickers, so only dates that match the chosen days can be picked (see *Round-trip dates* below).
+   - **Round trip:** **First departure** and **Last departure** are dropdowns, not free date pickers, so only dates that match the chosen days can be picked (see _Round-trip dates_ below).
    - **One way:** date fields (`matInput type="date"`), **Departure from** and an optional **Departure until**.
    - All are outlined `mat-form-field`s; errors show under the field (`mat-error`, or a hint styled as an error for the period, which is checked on the whole form).
-6. The submit button, filled and full width: **Find the cheapest dates** (round trip, compass icon) or **Search flights** (one way).
+6. The submit button, filled in gold with night text and full width: **Find the cheapest dates** (round trip, compass icon) or **Search flights** (one way).
 
 The page opens with the title "Plan your journey" and an italic gold tagline.
 
@@ -78,7 +84,7 @@ Results:
 
 - **After a search the page scrolls to the top**, so the results start at their title, not at the form's scroll position. This is done only there: the router's global scroll reset would also fire on every URL sync of the trip.
 - One way: `/search/results`.
-- Round trip: `/search/trips`, every trip cheapest first. The cheapest row is highlighted with a "Cheapest" badge.
+- Round trip: `/search/trips`, every trip cheapest first. The cheapest row is highlighted with a terracotta "Cheapest" badge (`--color-terracotta`).
 - **Airports in the results:** each flight shows where it leaves from and lands ("14:55 from Dusseldorf Weeze", "06:15 to Cologne"), since with several departure airports they can differ.
 
 #### Plane or bus (Ryanair vs Flixbus)
@@ -88,11 +94,12 @@ Round trips also compare Flixbus buses between the airports' cities (each airpor
 - **Under the route** (round trip only), a polite live line says what will happen: "🚌 Also compares Flixbus buses: Berlin → Budapest." or why not ("Flixbus doesn't go to Palma de Mallorca: flights only.", "Choose a destination airport, not a whole country, to compare with Flixbus."). The bus city names are shown because they can differ from the airport's.
 - **Loading** adds ", by plane and by bus" to the detail when buses are compared.
 - **Results** (`/search/trips`) are titled **Plane or bus?** when buses were found, else **Cheapest dates** as before:
-  - columns: Dates, To, **✈ Ryanair**, **🚌 Flixbus**, **Better**; one row per week, cheapest first by the week's best option;
-  - each side (`components/round-trip-cell/`): the total (and the **Cheapest** badge for the cheapest trip of the search), then each way: "07:50 → 09:20 · 1h 30m from Berlin Brandenburg" and, smaller, "FR 196 · €43.99" or "2 changes · via Dresden, Vienna · €34.46";
-  - **Better:** "Bus cheaper by €10.41" / "Plane cheaper by €0.46" / "Same price", with "The plane is 14h 5m faster on the way out." below; "Only by plane" / "Only by bus" and "No flight" / "No bus" when a week has one side only;
-  - the cheaper side of each week has a primary bar on its left (the Better column says it in words too);
-  - above the table: "Ryanair is cheaper in 2 weeks, Flixbus in 7 weeks.", or the note on why buses weren't compared.
+  - **one card per week** (`.weeks`, an `<ol>` labelled "Weeks, cheapest first"), cheapest first by the week's best option; as many columns as fit (`--card-min-width`, 320px), so two on desktop and one on phones;
+  - each card: the dates as its heading (display serif) with a terracotta **Cheapest** pill on the week holding the cheapest trip of the search (the card also gets a terracotta frame), the destination below, then the **Ryanair** side and the **Flixbus** side;
+  - each side (`components/round-trip-cell/`, `mode` `flight` or `bus`): an icon (night-blue plane, green bus), the name and the round trip's total on the right, then each way: "07:50 → 09:20 · 1h 30m from Berlin Brandenburg" and, smaller, "FR 196 · €43.99" or "2 changes · via Dresden, Vienna · €34.46". "No flight" / "No bus" when a week has one side only;
+  - the cheaper side of each week is deeper sand with a terracotta bar on its left and a terracotta total (`--side-total-color`); the verdict says it in words too, so it never relies on color alone;
+  - **verdict** under the sides: "Bus cheaper by €10.41" / "Plane cheaper by €0.46" / "Same price", with "The plane is 14h 5m faster on the way out." below; "Only by plane" / "Only by bus" when a week has one side only;
+  - above the cards, who wins the weeks that have both options: "Ryanair is cheaper in 2 weeks, Flixbus in 7 weeks."; when only one ever wins, "Flixbus is cheaper in all 5 weeks with both options." (never "in 0 weeks"). Or the note on why buses weren't compared. Without buses, the cards show the Ryanair side only.
 - **Times are local to each stop**, as on the ticket: read from the API's text (`clockTime`), never converted to the browser's zone. Flight durations use both airports' time zones.
 
 The full requirements are in `docs/requirements.md`.
@@ -137,14 +144,14 @@ Rules:
 
 An outlined `mat-form-field` with a Material autocomplete, which provides the ARIA combobox pattern (`role="combobox"`, `aria-expanded`, `aria-activedescendant`, a `role="listbox"` popup in an overlay) and the keys. The first option is active as you type.
 
-| Key or action      | Effect                                                  |
-| ------------------ | ------------------------------------------------------- |
-| Focus              | Selects the text and opens the list                     |
-| Typing             | Filters the list                                        |
-| ↓ / ↑              | Moves through the options                               |
-| Enter              | Chooses the highlighted option                          |
-| Escape             | Closes the list and shows the chosen value again        |
-| ✕ (icon button)    | Clears the box (`aria-label="Clear From"`)              |
+| Key or action   | Effect                                           |
+| --------------- | ------------------------------------------------ |
+| Focus           | Selects the text and opens the list              |
+| Typing          | Filters the list                                 |
+| ↓ / ↑           | Moves through the options                        |
+| Enter           | Chooses the highlighted option                   |
+| Escape          | Closes the list and shows the chosen value again |
+| ✕ (icon button) | Clears the box (`aria-label="Clear From"`)       |
 
 - **Matching** ignores case and accents, so "malaga" finds Málaga. It checks the name, city, code and country, ranked as: exact code, then names starting with the query, then words starting with it, then anywhere. It shows at most 50 results.
 - **Display:** each option shows a flag, the airport name in bold, and "City · Country · CODE" below. The box shows the chosen name with its flag.
@@ -159,13 +166,13 @@ An outlined `mat-form-field` with a Material autocomplete, which provides the AR
 
 ### Navigation
 
-| Input                      | Effect                                 |
-| -------------------------- | -------------------------------------- |
-| Drag                       | Pan                                    |
-| Scroll wheel, pinch        | Zoom around the pointer                |
-| Double-click               | Zoom in                                |
-| **+** / **−** buttons      | Zoom in or out by 1.5× around the centre |
-| **⤢** button (Reset view)  | Back to the current trip, or to all of Europe |
+| Input                     | Effect                                        |
+| ------------------------- | --------------------------------------------- |
+| Drag                      | Pan                                           |
+| Scroll wheel, pinch       | Zoom around the pointer                       |
+| Double-click              | Zoom in                                       |
+| **+** / **−** buttons     | Zoom in or out by 1.5× around the centre      |
+| **⤢** button (Reset view) | Back to the current trip, or to all of Europe |
 
 - Zoom goes from 1× (all of Ryanair's network) to 16× (enough for Malta).
 - Panning is limited to the map, so Europe can't be dragged off the screen.
@@ -179,13 +186,13 @@ An outlined `mat-form-field` with a Material autocomplete, which provides the AR
 
 ### What is drawn
 
-| State           | Airports                                                                 | Lines                                                    |
-| --------------- | ------------------------------------------------------------------------ | -------------------------------------------------------- |
-| Nothing chosen  | Every Ryanair airport is a clickable blue dot. Clicking sets **From**.   | None                                                     |
-| Several departures | Every departure airport is primary and bold.                          | From each extra departure, one bold line to the chosen destination airport. For "any airport in a country" only the first departure has lines (where the others fly in that country isn't loaded). |
-| From chosen     | The departure dot is primary and bold. Destinations are blue and clickable (clicking sets **To**). Other airports are grey, can't be chosen, and their tooltip says "No direct flight from X". | A thin great-circle line to every destination |
-| To chosen       | The trip's dots are primary.                                             | The chosen line is bold with an arrow; the others fade (`--map-faded-opacity`) |
-| Any airport in a country | Same, and that country is filled `--color-primary-subtle` with a primary border. | Lines to all its airports are bold          |
+| State                    | Airports                                                                                                                                                                                       | Lines                                                                                                                                                                                              |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Nothing chosen           | Every Ryanair airport is a clickable blue dot. Clicking sets **From**.                                                                                                                         | None                                                                                                                                                                                               |
+| Several departures       | Every departure airport is primary and bold.                                                                                                                                                   | From each extra departure, one bold line to the chosen destination airport. For "any airport in a country" only the first departure has lines (where the others fly in that country isn't loaded). |
+| From chosen              | The departure dot is primary and bold. Destinations are blue and clickable (clicking sets **To**). Other airports are grey, can't be chosen, and their tooltip says "No direct flight from X". | A thin great-circle line to every destination                                                                                                                                                      |
+| To chosen                | The trip's dots are primary.                                                                                                                                                                   | The chosen line is bold with an arrow; the others fade (`--map-faded-opacity`)                                                                                                                     |
+| Any airport in a country | Same, and that country is filled `--color-primary-subtle` with a primary border.                                                                                                               | Lines to all its airports are bold                                                                                                                                                                 |
 
 - **Countries** are background only and can't be clicked. Ryanair countries are sand (`--color-map-land`), others a paler grey (`--color-map-land-muted`), on a calm blue-grey sea. Possible flights are thin gold lines; the chosen one is night blue.
 - **Country names** use the display serif in spaced capitals, like an old map.
@@ -259,20 +266,20 @@ To keep saved routes, or bring them to another browser or computer.
 
 Added for these screens, in `src/styles.scss` (colors come from the Material theme defined there):
 
-| Token                                  | Use                                                        |
-| -------------------------------------- | ---------------------------------------------------------- |
-| `--nav-height`, `--sidebar-width`      | Shell layout                                               |
-| `--field-min-width`                    | Minimum width of form fields in a grid                     |
-| `--map-height-mobile`, `--list-max-height-mobile` | Phone layout                                    |
-| `--color-map-airport`, `--color-map-route` | Airport dots and possible flights (at least 3:1 on land) |
-| `--color-map-bus`                      | Ring of destinations Flixbus also reaches (4.4:1 on land) |
-| `--color-gold`, `--color-gold-subtle`, `--color-gold-on-primary` | Gold accents: taglines, highlights, the brand star and active tab |
-| `--font-family-display`                | The serif for titles, the brand and country names          |
-| `--map-stroke`, `--map-stroke-dot`, `--map-stroke-bold`, `--map-faded-opacity` | Map strokes, in on-screen pixels |
-| `--radius-round`                       | Circles (swap button, legend dots)                         |
-| `--focus-width`, `--focus-offset`, `--z-dropdown` | Focus ring, and the combobox popup layer        |
-| `--line-height-label`, `--color-on-color-hover` | Label line height, and hover on the nav bar       |
-| `--z-overlay`, `--color-overlay`       | The loading cover over a busy form                         |
+| Token                                                                          | Use                                                               |
+| ------------------------------------------------------------------------------ | ----------------------------------------------------------------- |
+| `--nav-height`, `--sidebar-width`                                              | Shell layout                                                      |
+| `--field-min-width`                                                            | Minimum width of form fields in a grid                            |
+| `--map-height-mobile`, `--list-max-height-mobile`                              | Phone layout                                                      |
+| `--color-map-airport`, `--color-map-route`                                     | Airport dots and possible flights (at least 3:1 on land)          |
+| `--color-map-bus`                                                              | Ring of destinations Flixbus also reaches (4.4:1 on land)         |
+| `--color-gold`, `--color-gold-subtle`, `--color-gold-on-primary`               | Gold accents: taglines, highlights, the brand star and active tab |
+| `--font-family-display`                                                        | The serif for titles, the brand and country names                 |
+| `--map-stroke`, `--map-stroke-dot`, `--map-stroke-bold`, `--map-faded-opacity` | Map strokes, in on-screen pixels                                  |
+| `--radius-round`                                                               | Circles (swap button, legend dots)                                |
+| `--focus-width`, `--focus-offset`, `--z-dropdown`                              | Focus ring, and the combobox popup layer                          |
+| `--line-height-label`, `--color-on-color-hover`                                | Label line height, and hover on the nav bar                       |
+| `--z-overlay`, `--color-overlay`                                               | The loading cover over a busy form                                |
 
 - **Breakpoint:** one layout breakpoint, `768px`. Media queries can't read custom properties, so it is written literally.
 - **Below 768px:**
