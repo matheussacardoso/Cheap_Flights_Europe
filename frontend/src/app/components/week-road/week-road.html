@@ -1,0 +1,31 @@
+<div class="scroll" #scroll>
+  <div class="track" [style.--stops]="stops().length">
+    <svg class="road" [attr.viewBox]="viewBox()" preserveAspectRatio="none" aria-hidden="true">
+      <path [attr.d]="road()" />
+    </svg>
+    <ol class="stops" aria-label="Weeks in date order">
+      @for (stop of stops(); track stop.anchor) {
+        <li>
+          <button
+            type="button"
+            class="stop"
+            [class.is-cheapest]="stop.isCheapest"
+            (click)="select(stop)"
+          >
+            <!-- One sentence for screen readers; the visible parts are stacked without spaces. -->
+            <span class="visually-hidden">
+              {{ stop.label }}, {{ stop.date | date: 'EEE d MMM' }}, from
+              {{ stop.price | currency: stop.currency }}{{ stop.isCheapest ? ', cheapest' : '' }}
+            </span>
+            <mat-icon class="flag">flag</mat-icon>
+            <span class="date" aria-hidden="true">{{ stop.date | date: 'EEE d MMM' }}</span>
+            <span class="price" aria-hidden="true">{{ stop.price | currency: stop.currency }}</span>
+            @if (stop.isCheapest) {
+              <span class="cheapest" aria-hidden="true">Cheapest</span>
+            }
+          </button>
+        </li>
+      }
+    </ol>
+  </div>
+</div>

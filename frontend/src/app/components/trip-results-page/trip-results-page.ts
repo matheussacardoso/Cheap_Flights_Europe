@@ -2,18 +2,6 @@ import { CurrencyPipe, DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { MatButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
-import {
-  MatCell,
-  MatCellDef,
-  MatColumnDef,
-  MatHeaderCell,
-  MatHeaderCellDef,
-  MatHeaderRow,
-  MatHeaderRowDef,
-  MatRow,
-  MatRowDef,
-  MatTable,
-} from '@angular/material/table';
 import { RouterLink } from '@angular/router';
 import { BusRideResponse, BusTripResponse } from '../../services/bus-http-client';
 import { FlightResponse, TripResponse } from '../../services/flight-http-client';
@@ -26,9 +14,14 @@ import {
 import { SearchResults } from '../../services/search-results';
 import { TripSelection } from '../../services/trip-selection';
 import { LegView, RoundTripCell, SideView } from '../round-trip-cell/round-trip-cell';
+import { WeekRoad, WeekStop } from '../week-road/week-road';
 
 interface WeekRow {
   key: string;
+  /** Id of the week's card, for the week road's links. */
+  anchor: string;
+  /** "Week 3": the week's place in the period, in date order. */
+  weekLabel: string;
   /** Holds the cheapest trip of the search. */
   isCheapest: boolean;
   /** Outbound and return dates (YYYY-MM-DD). */
@@ -55,30 +48,13 @@ interface Verdict {
 }
 
 /**
- * Round trips for the chosen weekdays, week by week: the cheapest Ryanair trip next to the
+ * Round trips for the chosen weekdays, one card per week: the cheapest Ryanair trip next to the
  * cheapest Flixbus trip between the same cities, so the user sees which is better.
  */
 @Component({
   selector: 'app-trip-results-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [
-    CurrencyPipe,
-    DatePipe,
-    MatButton,
-    MatCell,
-    MatCellDef,
-    MatColumnDef,
-    MatHeaderCell,
-    MatHeaderCellDef,
-    MatHeaderRow,
-    MatHeaderRowDef,
-    MatIcon,
-    MatRow,
-    MatRowDef,
-    MatTable,
-    RoundTripCell,
-    RouterLink,
-  ],
+  imports: [CurrencyPipe, DatePipe, MatButton, MatIcon, RoundTripCell, RouterLink, WeekRoad],
   templateUrl: './trip-results-page.html',
   styleUrl: './trip-results-page.css',
 })
@@ -86,14 +62,9 @@ export class TripResultsPage {
   private readonly trip = inject(TripSelection);
   private readonly results = inject(SearchResults);
 
-  /** Buses were searched and found: the table compares. */
+  /** Buses were searched and found: each week card compares plane and bus. */
   protected readonly compared = computed(() => this.results.busTrips().length > 0);
-  /** The table's columns: the bus and the verdict only when buses were compared. */
-  protected readonly columns = computed(() =>
-    this.compared() ? ['dates', 'to', 'flight', 'bus', 'better'] : ['dates', 'to', 'flight'],
-  );
-  protected readonly trackRow = (_: number, row: WeekRow) => row.key;
-  /** Why there's no bus column, e.g. "Flixbus doesn't go to Palma de Mallorca: flights only." */
+  /** Why there's no bus side, e.g. "Flixbus doesn't go to Palma de Mallorca: flights only." */
   protected readonly busNote = this.results.busNote;
 
   protected readonly rows = computed<WeekRow[]>(() => {
@@ -156,6 +127,8 @@ export class TripResultsPage {
       }
       const created: WeekRow = {
         key,
+        anchor: `week-${key}`,
+        weekLabel: '',
         isCheapest: false,
         outDate,
         backDate,
@@ -194,7 +167,9 @@ export class TripResultsPage {
     for (const side of sides) {
       side.isCheapest = side.total === cheapest;
     }
+    const outDates = [...new Set(all.map((week) => week.outDate))].sort();
     for (const week of all) {
+      week.weekLabel = `Week ${outDates.indexOf(week.outDate) + 1}`;
       week.verdict = verdict(week.flight, week.bus);
       week.isCheapest = !!(week.flight?.isCheapest || week.bus?.isCheapest);
     }
@@ -204,15 +179,62 @@ export class TripResultsPage {
     return all.sort((a, b) => best(a) - best(b) || a.outDate.localeCompare(b.outDate));
   });
 
-  /** "Ryanair is cheaper in 5 weeks, Flixbus in 3." */
+  /**
+   * One flag per week for the week road, in date order, with the week's lowest price. A week with
+   * several destinations links to its cheapest card. None for a single week: no road to show.
+   */
+  protected readonly weekStops = computed<WeekStop[]>(() => {
+    const byDate = new Map<string, WeekStop>();
+    // Rows are cheapest first, so the first row of each week is its cheapest.
+    for (const row of this.rows()) {
+      if (!byDate.has(row.outDate)) {
+        const best = [row.flight, row.bus]
+          .filter((side): side is SideView => !!side)
+          .sort((a, b) => a.total - b.total)[0];
+        byDate.set(row.outDate, {
+          label: row.weekLabel,
+          date: row.outDate,
+          price: best?.total ?? 0,
+          currency: best?.currency ?? '',
+          isCheapest: row.isCheapest,
+          anchor: row.anchor,
+        });
+      }
+    }
+    const stops = [...byDate.values()].sort((a, b) => a.date.localeCompare(b.date));
+    return stops.length > 1 ? stops : [];
+  });
+
+  /**
+   * Who wins the weeks that have both a flight and a bus: "Ryanair is cheaper in 5 weeks, Flixbus
+   * in 3 weeks." or, when only one ever wins, "Flixbus is cheaper in all 5 weeks with both
+   * options." (never "in 0 weeks"). Weeks with one option only don't count.
+   */
   protected readonly summary = computed(() => {
     if (!this.compared()) {
       return '';
     }
+    const both = this.rows().filter((row) => row.flight && row.bus);
     const wins = (winner: 'flight' | 'bus') =>
-      this.rows().filter((row) => row.flight && row.bus && row.verdict.winner === winner).length;
+      both.filter((row) => row.verdict.winner === winner).length;
     const weeks = (count: number) => `${count} ${count === 1 ? 'week' : 'weeks'}`;
-    return `Ryanair is cheaper in ${weeks(wins('flight'))}, Flixbus in ${weeks(wins('bus'))}.`;
+    const flight = wins('flight');
+    const bus = wins('bus');
+    if (both.length === 0) {
+      return 'No week has both a flight and a bus to compare.';
+    }
+    if (flight && bus) {
+      return `Ryanair is cheaper in ${weeks(flight)}, Flixbus in ${weeks(bus)}.`;
+    }
+    const allWeeks = both.length === 1 ? 'the one week' : `all ${weeks(both.length)}`;
+    if (!flight && !bus) {
+      return `Plane and bus cost the same in ${allWeeks} with both options.`;
+    }
+    const name = flight ? 'Ryanair' : 'Flixbus';
+    const count = flight || bus;
+    return count === both.length
+      ? `${name} is cheaper in ${allWeeks} with both options.`
+      : `${name} is cheaper in ${count} of ${weeks(both.length)} with both options; the others cost the same.`;
   });
 }
 

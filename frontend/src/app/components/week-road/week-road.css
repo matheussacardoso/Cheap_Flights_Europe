@@ -1,0 +1,89 @@
+:host {
+  display: block;
+}
+
+/* Long periods (up to 13 weeks) scroll sideways on narrow screens instead of squeezing. */
+.scroll {
+  overflow-x: auto;
+}
+
+.track {
+  position: relative;
+  min-width: calc(var(--stops) * var(--week-stop-min-width));
+}
+
+/* The road runs through the foot of every flag. */
+.road {
+  position: absolute;
+  top: var(--space-3);
+  left: 0;
+  width: 100%;
+  height: var(--space-6);
+  overflow: visible;
+}
+
+.road path {
+  fill: none;
+  stroke: var(--color-night);
+  stroke-width: var(--week-road-width);
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.stops {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--stops), minmax(var(--week-stop-min-width), 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  padding: 0 0 var(--space-2);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: none;
+  font: inherit;
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.stop:hover .date {
+  text-decoration: underline;
+}
+
+.flag {
+  margin-bottom: var(--space-4);
+  /* Material Symbols' filled flag: solid, like a marker, not an outline. */
+  font-variation-settings: 'FILL' 1;
+  color: var(--color-night);
+}
+
+.date {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.price {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The cheapest week: terracotta flag and price, and the word itself (not colour alone). */
+.stop.is-cheapest .flag,
+.stop.is-cheapest .price,
+.cheapest {
+  color: var(--color-terracotta);
+}
+
+.cheapest {
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  letter-spacing: var(--letter-spacing-overline);
+  text-transform: uppercase;
+}

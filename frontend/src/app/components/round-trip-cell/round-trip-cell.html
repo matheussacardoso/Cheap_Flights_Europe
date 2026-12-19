@@ -1,8 +1,11 @@
 @let trip = side();
-<strong>{{ trip.total | currency: trip.currency }}</strong>
-@if (trip.isCheapest) {
-  <span class="badge">Cheapest</span>
-}
+<p class="mode">
+  <mat-icon class="mode-icon" [class.is-bus]="mode() === 'bus'" aria-hidden="true">{{
+    icon()
+  }}</mat-icon>
+  <span class="name">{{ label() }}</span>
+  <strong class="total">{{ trip.total | currency: trip.currency }}</strong>
+</p>
 @for (leg of [trip.outbound, trip.inbound]; track $index) {
   <span class="leg">
     <strong>{{ leg.times }}</strong>

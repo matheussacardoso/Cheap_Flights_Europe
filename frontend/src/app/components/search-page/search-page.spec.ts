@@ -111,6 +111,7 @@ describe('SearchPage', () => {
     await harness.fixture.whenStable();
 
     expect(element.textContent).toContain('Choose where you fly from and to.');
+    expect(element.querySelector('app-route-line')).toBeNull();
     expect(element.querySelector('#date_from-error')?.textContent).toContain('departure date');
     expect(element.querySelector('#date_from')?.getAttribute('aria-invalid')).toBe('true');
   });
@@ -122,6 +123,11 @@ describe('SearchPage', () => {
 
     const boxes = [...element.querySelectorAll<HTMLInputElement>('input[role="combobox"]')];
     expect(boxes.map((box) => box.value)).toEqual(['OPO Airport', 'Any airport in Spain']);
+    // The trip drawn as a line above the form; it repeats the boxes, so screen readers skip it.
+    const line = element.querySelector('app-route-line');
+    expect(line?.textContent).toContain('OPO');
+    expect(line?.textContent).toContain('Spain');
+    expect(line?.getAttribute('aria-hidden')).toBe('true');
 
     await chooseOneWay();
     await type('date_from', '2026-12-04');
