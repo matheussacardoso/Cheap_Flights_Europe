@@ -51,6 +51,7 @@ import {
 import { syncTripWithUrl } from '../../services/trip-url';
 import { TripSelection } from '../../services/trip-selection';
 import { LoadingIndicator } from '../loading-indicator/loading-indicator';
+import { RouteLine } from '../route-line/route-line';
 import { SavedRoutesList } from '../saved-routes-list/saved-routes-list';
 import { TripFields } from '../trip-fields/trip-fields';
 
@@ -109,6 +110,7 @@ function periodValidator(group: AbstractControl): ValidationErrors | null {
     MatOption,
     MatSelect,
     ReactiveFormsModule,
+    RouteLine,
     SavedRoutesList,
     TripFields,
   ],
@@ -239,6 +241,18 @@ export class SearchPage {
       return `Also compares Flixbus buses: ${from} → ${destination.cityName}.`;
     }
     return this.bus.compareNote();
+  });
+
+  /** The trip drawn as a line at the top of the card, once From and To are both chosen. */
+  protected readonly routeLine = computed(() => {
+    if (!this.trip.isComplete()) {
+      return null;
+    }
+    const country = this.trip.countries().find((c) => c.code === this.trip.destinationCountry());
+    return {
+      from: this.trip.origins().join(' · '),
+      to: this.trip.destination() ?? country?.name ?? '',
+    };
   });
 
   /** What the loading indicator says while a search runs. */

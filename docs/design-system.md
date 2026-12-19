@@ -20,47 +20,46 @@ A personal tool for finding cheap long-weekend trips in Europe: Ryanair flights,
 
 ## Decisions
 
-| # | Decision | Why |
-| --- | --- | --- |
-| D1 | **No background images.** The desert-night hero image is removed from every page. | It looked good but was about the book's theme, not the app. Images behind content add weight and lower contrast. |
-| D2 | **No gradient backgrounds.** Pages, heroes and cards use flat fills. | Keep it clean and simple; a personal tool doesn't need a marketing look. |
-| D3 | **Plain page headers.** An overline, the serif title and the italic tagline, centred on the page background. There's no hero band, and cards don't overlap it. | Same hierarchy as before, without the image. |
-| D4 | **Overline type style.** Small capitals with wide spacing (e.g. `SEARCH · STEP 2`, `WEEK 1`) above page and card titles. | Says where you are without extra boxes. Taken from v3. |
-| D5 | **Route line motif.** A solid terracotta line from origin (night dot + code) to destination (code + pin), above the Search card and on the map's chosen route. | Shows the trip itself; this is the decoration that is data (P2). From v3. |
-| D6 | **Week flags and the week road.** On round-trip results, a road above the week cards with one flag per week and its lowest price. The cheapest week's flag is terracotta. Flags only ever mean weeks. | Shows the whole period at a glance before the detail cards. From v3. |
-| D7 | **Terracotta means "best".** The cheapest week, the winning side (plane or bus) and the chosen route. Nothing else is terracotta. | One accent = one meaning. |
-| D8 | **Gold is for the main action and for marks on night.** Gold fills the main button (night label) and the selected toggle text. It's never text on light surfaces. | Gold on paper fails contrast. |
-| D9 | **Night is for the nav bar and selected states only.** | Keeps the night-blue identity without dark page areas. |
-| D10 | **Dropped from v3:** the dusk palette, the three skies, dashed flight paths and stars. | They depend on gradients and decorative art, which D1 and D2 rule out. |
+| #   | Decision                                                                                                                                                                                              | Why                                                                                                              |
+| --- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| D1  | **No background images.** The desert-night hero image is removed from every page.                                                                                                                     | It looked good but was about the book's theme, not the app. Images behind content add weight and lower contrast. |
+| D2  | **No gradient backgrounds.** Pages, heroes and cards use flat fills.                                                                                                                                  | Keep it clean and simple; a personal tool doesn't need a marketing look.                                         |
+| D3  | **Plain page headers.** An overline, the serif title and the italic tagline, centred on the page background. There's no hero band, and cards don't overlap it.                                        | Same hierarchy as before, without the image.                                                                     |
+| D4  | **Overline type style.** Small capitals with wide spacing (e.g. `SEARCH · STEP 2`, `WEEK 1`) above page and card titles.                                                                              | Says where you are without extra boxes. Taken from v3.                                                           |
+| D5  | **Route line motif.** A solid terracotta line from origin (night dot + code) to destination (code + pin), above the Search card and on the map's chosen route.                                        | Shows the trip itself; this is the decoration that is data (P2). From v3.                                        |
+| D6  | **Week flags and the week road.** On round-trip results, a road above the week cards with one flag per week and its lowest price. The cheapest week's flag is terracotta. Flags only ever mean weeks. | Shows the whole period at a glance before the detail cards. From v3.                                             |
+| D7  | **Terracotta means "best".** The cheapest week, the winning side (plane or bus) and the chosen route. Nothing else is terracotta.                                                                     | One accent = one meaning.                                                                                        |
+| D8  | **Gold is for the main action and for marks on night.** Gold fills the main button (night label) and the selected toggle text. It's never text on light surfaces.                                     | Gold on paper fails contrast.                                                                                    |
+| D9  | **Night is for the nav bar and selected states only.**                                                                                                                                                | Keeps the night-blue identity without dark page areas.                                                           |
+| D10 | **Dropped from v3:** the dusk palette, the three skies, dashed flight paths and stars.                                                                                                                | They depend on gradients and decorative art, which D1 and D2 rule out.                                           |
 
 ## Colour
 
 All colours are flat. Use the tokens in `frontend/src/styles.scss`. Never hardcode hex values in component CSS.
 
-| Name | Hex | Token | Use |
-| --- | --- | --- | --- |
-| Night | `#0E1A3A` | `--color-night` | Nav bar, selected toggle, text on light where extra weight is needed |
-| On night | `#F5EBD3` | `--color-on-night` | Text on night |
-| Gold | `#E9C46A` | `--color-gold-on-primary` | Main button fill, selected toggle text, marks on night |
-| Gold text | `#855711` | `--color-gold` (Material tertiary) | Taglines, small labels on light |
-| Paper | `#F6EFE2` | `--color-background` | Page background |
-| Surface | `#FFFDF8` | `--color-surface` | Cards, sidebar |
-| Terracotta | `#A6402A` | `--color-terracotta` | Route line, cheapest, winner, overlines |
-| Sky | `#D6E4F0` | to add: `--color-sky` | "Bus too" tag, pin disc |
-| Ink | `#2B2118` | `--color-text` | Body text |
+| Name       | Hex       | Token                              | Use                                                                  |
+| ---------- | --------- | ---------------------------------- | -------------------------------------------------------------------- |
+| Night      | `#0E1A3A` | `--color-night`                    | Nav bar, selected toggle, text on light where extra weight is needed |
+| On night   | `#F5EBD3` | `--color-on-night`                 | Text on night                                                        |
+| Gold       | `#E9C46A` | `--color-gold-on-primary`          | Main button fill, selected toggle text, marks on night               |
+| Gold text  | `#855711` | `--color-gold` (Material tertiary) | Taglines, small labels on light                                      |
+| Paper      | `#F6EFE2` | `--color-background`               | Page background                                                      |
+| Surface    | `#FFFDF8` | `--color-surface`                  | Cards, sidebar                                                       |
+| Terracotta | `#A6402A` | `--color-terracotta`               | Route line, cheapest, winner, overlines                              |
+| Ink        | `#2B2118` | `--color-text`                     | Body text                                                            |
 
 Contrast: ink on paper is over 13:1, night on gold about 10:1, terracotta on paper about 6:1, and on-night on night over 14:1.
 
 ## Typography
 
-| Style | Font | Use |
-| --- | --- | --- |
-| Display | Cormorant Garamond 600, `--font-size-hero` | Page title |
-| Title | Cormorant Garamond 600, 24–32 | Card and section titles, week dates |
-| Tagline | Cormorant Garamond italic, gold text | One line under the page title |
-| Overline | Source Sans 3 700, 12px, capitals, about +1.5px tracking, terracotta | Above page and card titles |
-| Price | Source Sans 3 700, tabular figures | Prices |
-| Body / label | Source Sans 3 400 / 600, 14–16 | Everything else |
+| Style        | Font                                                                 | Use                                 |
+| ------------ | -------------------------------------------------------------------- | ----------------------------------- |
+| Display      | Cormorant Garamond 600, `--font-size-hero`                           | Page title                          |
+| Title        | Cormorant Garamond 600, 24–32                                        | Card and section titles, week dates |
+| Tagline      | Cormorant Garamond italic, gold text                                 | One line under the page title       |
+| Overline     | Source Sans 3 700, 12px, capitals, about +1.5px tracking, terracotta | Above page and card titles          |
+| Price        | Source Sans 3 700, tabular figures                                   | Prices                              |
+| Body / label | Source Sans 3 400 / 600, 14–16                                       | Everything else                     |
 
 ## Space and shape
 
@@ -71,12 +70,12 @@ Contrast: ink on paper is over 13:1, night on gold about 10:1, terracotta on pap
 
 ## Motifs
 
-| Motif | What it is | Where |
-| --- | --- | --- |
-| Route line | Night dot, origin code, solid terracotta line, destination code, terracotta pin | Top of the Search card; selected route on the map |
-| Week flags | Material Symbols `flag`, night for normal weeks, terracotta for the cheapest | Week road on round-trip results; flag icon in the Cheapest badge |
-| Pin | Material Symbols `location_on` | Destination end of the route line; empty states |
-| Overline | See typography | Page headers, week cards (`WEEK 1`) |
+| Motif      | What it is                                                                      | Where                                                            |
+| ---------- | ------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| Route line | Night dot, origin code, solid terracotta line, destination code, terracotta pin | Top of the Search card; selected route on the map                |
+| Week flags | Material Symbols `flag`, night for normal weeks, terracotta for the cheapest    | Week road on round-trip results; flag icon in the Cheapest badge |
+| Pin        | Material Symbols `location_on`                                                  | Destination end of the route line; empty states                  |
+| Overline   | See typography                                                                  | Page headers, week cards (`WEEK 1`)                              |
 
 All motifs are built from icons, lines and text, never from images. Purely decorative parts are `aria-hidden`. The week road is interactive: each flag links to its week card, so it needs a real label (e.g. "Week 1, Thu 28 Jan, from €82, cheapest").
 
@@ -88,21 +87,20 @@ All motifs are built from icons, lines and text, never from images. Purely decor
 - **Plane or bus?** (`/search/trips`): plain header, a summary sentence, the week road, then the week cards (overline `WEEK n`, dates, the Ryanair and Flixbus sides, a verdict). The winner side and the cheapest card are terracotta.
 - **One-way results** (`/search/results`): plain header and the results table in a card.
 
-## Moving the code from v2 to v4
+## In the code
 
-Not done yet. When it is:
+v4 is live on the site (branch `feature/clean-journey`):
 
-- Remove `--hero-image`, `--color-hero-shade-*`, `--color-day-sun`, `--color-day-sand`, `--hero-overlap` and `public/images/desert-night.jpg`.
-- Make `.night-page` and `.hero` flat: no background image or gradient, no negative card margin. Probably rename them, e.g. `.page` and `.page-header`.
-- Add a shared `.overline` class and a `--color-sky` token.
-- Add the route-line strip (Search) and the week road (trip results) as components.
-- Update `frontend/docs/routes-and-map.md` and the specs.
+- Shared styles in `frontend/src/styles.scss`: `.page`, `.page-header` and `.overline`. The hero image, its shade tokens, the day gradient and `--hero-overlap` are removed.
+- `components/route-line/` (Search) and `components/week-road/` (round-trip results).
+- The map's chosen route and its arrow are terracotta.
+- Per-screen details: `frontend/docs/routes-and-map.md`.
 
 ## Version history
 
-| Version | Date | Page in `ui-ux.pen` | Summary |
-| --- | --- | --- | --- |
-| v1 | Dec 2026 | v1 · Sand | Sand surfaces, first wireframes, desert-night concept screen |
-| v2 | 10 Dec 2026 | v2 · Desert night | Night nav, image heroes, gold button, pill toggles, week cards. **Live on the site.** |
-| v3 | 11 Dec 2026 | v3 · Journey line | Exploration: three skies (dusk/night/day), dashed paths, week road, overline |
-| v4 | 11 Dec 2026 | v4 · Clean journey | **Current design.** v2 screens made flat (no images, no gradients), plus v3's overline, route line, week flags and week road |
+| Version | Date        | Page in `ui-ux.pen` | Summary                                                                                                                                        |
+| ------- | ----------- | ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| v1      | Dec 2026    | v1 · Sand           | Sand surfaces, first wireframes, desert-night concept screen                                                                                   |
+| v2      | 10 Dec 2026 | v2 · Desert night   | Night nav, image heroes, gold button, pill toggles, week cards.                                                                                |
+| v3      | 11 Dec 2026 | v3 · Journey line   | Exploration: three skies (dusk/night/day), dashed paths, week road, overline                                                                   |
+| v4      | 11 Dec 2026 | v4 · Clean journey  | **Current design, live on the site.** v2 screens made flat (no images, no gradients), plus v3's overline, route line, week flags and week road |

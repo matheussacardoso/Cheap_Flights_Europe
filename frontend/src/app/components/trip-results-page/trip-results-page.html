@@ -1,5 +1,6 @@
-<main class="night-page">
-  <div class="hero">
+<main class="page">
+  <header class="page-header">
+    <p class="overline">Results · round trip</p>
     <h1>{{ compared() ? 'Plane or bus?' : 'Cheapest dates' }}</h1>
     @if (rows().length) {
       <p class="tagline">
@@ -10,7 +11,7 @@
         }}
       </p>
     }
-  </div>
+  </header>
 
   <div class="container">
     <a matButton="outlined" routerLink="/search" class="btn-back">
@@ -40,12 +41,16 @@
       @if (busNote(); as note) {
         <p class="bus-note"><mat-icon aria-hidden="true">directions_bus</mat-icon> {{ note }}</p>
       }
+      @if (weekStops().length) {
+        <app-week-road class="week-road" [stops]="weekStops()" />
+      }
 
       <ol class="weeks" aria-label="Weeks, cheapest first">
         @for (row of rows(); track row.key) {
-          <li class="week" [class.is-cheapest]="row.isCheapest">
+          <li class="week" [class.is-cheapest]="row.isCheapest" [id]="row.anchor" tabindex="-1">
             <div class="week-header">
               <h2 class="week-dates">
+                <span class="overline">{{ row.weekLabel }}</span>
                 {{ row.outDate | date: 'EEE d MMM' }} → {{ row.backDate | date: 'EEE d MMM' }}
               </h2>
               @if (row.isCheapest) {

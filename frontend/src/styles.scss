@@ -79,6 +79,9 @@ html {
   --field-min-width-wide: 280px;
   /* Result cards (one per week): two side by side in the page's card on desktop. */
   --card-min-width: 320px;
+  /* The week road: the narrowest a week's flag and price can be, and the road's thickness. */
+  --week-stop-min-width: 80px;
+  --week-road-width: 6px;
   --nav-height: 64px;
   --sidebar-width: 380px;
   /* Phones: the map's height under the sidebar, and the most a sidebar list may take. */
@@ -89,12 +92,14 @@ html {
   /* Typography: a serif for titles (the journey), a clean sans for everything else */
   --font-family: var(--mat-sys-body-large-font);
   --font-family-display: 'Cormorant Garamond', Georgia, serif;
+  --font-size-xs: 12px;
   --font-size-sm: 14px;
   --font-size-md: 16px;
   --font-size-lg: 24px;
   --font-size-xl: 32px;
   --font-size-hero: clamp(40px, 6vw, 72px);
   --line-height-label: 1.25;
+  --letter-spacing-overline: 0.12em;
 
   /* Color, from the Material theme above */
   --color-text: var(--mat-sys-on-surface);
@@ -116,18 +121,13 @@ html {
   --color-danger: var(--mat-sys-error);
   --color-focus: var(--mat-sys-primary);
 
-  /* Desert night: the sky behind the nav bar and page titles, and the warm day below it. */
+  /* Night: the nav bar and selected states (flat, no images or gradients: docs/design-system.md). */
   --color-night: #0e1a3a;
   /* Moonlit cream: titles on the night sky (14:1 on --color-night). */
   --color-on-night: #f5ebd3;
-  /* Terracotta: the "Cheapest" badge (white text, 6:1). */
+  /* Terracotta means "best": the cheapest week, the winning side, the chosen route, overlines
+     (white text on it 6:1; on the page background 6:1). */
   --color-terracotta: #a6402a;
-  --color-day-sun: #f3c766;
-  --color-day-sand: #f8e3b0;
-  /* Shades over the hero image, so the title keeps its contrast on any part of the sky. */
-  --color-hero-shade-strong: rgb(14 26 58 / 0.8);
-  --color-hero-shade-light: rgb(14 26 58 / 0.25);
-  --hero-image: url('/images/desert-night.jpg');
 
   /* Map: a sand-coloured Europe on a calm sea. Dots and lines meet 3:1 on the land. */
   --color-map-sea: #dce6ea;
@@ -150,8 +150,6 @@ html {
   --radius-lg: 16px;
   --radius-pill: 999px;
   --radius-round: 50%;
-  /* How far a page's card rises over the night hero. */
-  --hero-overlap: 64px;
   --shadow-card: var(--mat-sys-level2);
 
   /* Focus and layering */
@@ -214,60 +212,50 @@ h1 {
 }
 
 /*
- * Desert night pages (Search and its results): the title on a night sky over the dunes, then the
- * page's card rising over it, on the warm sand of the day.
+ * Search and its results: a plain page header (overline, title, tagline) centred on the flat page
+ * background, then the page's card. No images or gradients behind content (docs/design-system.md).
  */
-.night-page {
+.page {
   display: block;
   min-height: calc(100dvh - var(--nav-height));
   padding-bottom: var(--space-8);
-  background: linear-gradient(
-    var(--color-day-sun),
-    var(--color-day-sand) 40%,
-    var(--color-background)
-  );
+  background-color: var(--color-background);
 }
 
-.hero {
-  padding: var(--space-8) var(--space-4) calc(var(--hero-overlap) + var(--space-8));
+.page-header {
+  padding: var(--space-8) var(--space-4) 0;
   text-align: center;
-  background:
-    linear-gradient(
-      var(--color-hero-shade-strong),
-      var(--color-hero-shade-light) 50%,
-      var(--color-hero-shade-strong)
-    ),
-    var(--hero-image) center 70% / cover no-repeat,
-    var(--color-night);
 }
 
-.hero h1 {
-  margin: 0 0 var(--space-6);
+.page-header h1 {
+  margin: 0 0 var(--space-4);
   font-size: var(--font-size-hero);
   font-weight: 600;
-  color: var(--color-on-night);
+  line-height: 1.05;
+  color: var(--color-text);
 }
 
-.hero .tagline {
-  margin: calc(-1 * var(--space-4)) 0 0;
-  font-size: var(--font-size-lg);
-  color: var(--color-gold-on-primary);
+.page-header .tagline {
+  margin: calc(-1 * var(--space-2)) 0 0;
+  font-size: 20px;
 }
 
-.night-page .container {
-  margin-top: calc(-1 * var(--hero-overlap));
+/* Where you are, in small capitals above a title: "Search · step 2", "Week 1". */
+.overline {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-family);
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  letter-spacing: var(--letter-spacing-overline);
+  line-height: var(--line-height-label);
+  text-transform: uppercase;
+  color: var(--color-terracotta);
+}
+
+.page .container {
+  margin-top: var(--space-6);
   border: 1px solid var(--color-gold-on-primary);
   border-radius: var(--radius-lg);
-}
-
-@media (max-width: 768px) {
-  .hero {
-    padding-top: var(--space-6);
-  }
-
-  .hero .tagline {
-    font-size: 20px;
-  }
 }
 
 /* Material form fields fill their grid cell. */

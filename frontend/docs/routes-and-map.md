@@ -6,7 +6,7 @@ The general design system (8pt spacing, tokens, accessibility) is in the root `C
 
 ## 1. Nav bar (`components/nav-bar/`)
 
-- One `mat-toolbar` at the top of every page (inside a `<header>`), `--nav-height` tall (64px), in the night sky (`--color-night`), so it runs on into the pages' hero.
+- One `mat-toolbar` at the top of every page (inside a `<header>`), `--nav-height` tall (64px), in flat night blue (`--color-night`).
 - Left: the brand, a gold compass star and "Explore with me" in the display serif, which links to Routes.
 - Right of the brand: `<nav aria-label="Main">` with two links:
 
@@ -38,26 +38,26 @@ New sidebar features (airline or country filters, for example) go in as a new se
 
 ### Search (`/search`, `components/search-page/`)
 
-A _desert night_ page (`.night-page`, shared in `styles.scss` with both results pages):
+A clean page (`.page`, shared in `styles.scss` with both results pages). There are no background images or gradients; see `docs/design-system.md`.
 
-- **Hero** (`.hero`): the title in moonlit cream and the gold tagline, centred on the night-sky image (`public/images/desert-night.jpg`, `--hero-image`) under dark shades that keep the title's contrast.
-- **Card** (`.container`): rises `--hero-overlap` (64px) over the hero, with a thin gold border.
-- **Below:** the page fades from sunlit ochre to sand (`--color-day-sun`, `--color-day-sand`), the desert by day.
+- **Page header** (`.page-header`): centred on the flat page background. An **overline** (`.overline`, small terracotta capitals: "Search · step 2"), then the title in the display serif and the italic gold tagline.
+- **Card** (`.container`): below the header, with a thin gold border.
 
 In the card, from top to bottom:
 
-1. Saved routes.
-2. The From ⇄ To boxes, in a row.
-3. **Trip:** a `mat-button-toggle-group` bound to the form, _Round trip on set days_ (the default) or _One way_.
-4. **Days** (round trip only):
+1. **Route line** (`components/route-line/`), once From and To are both chosen: a night dot and the departure code(s) ("CGN", or "CGN · NRN"), a terracotta line, then the destination code (or the country's name) and a terracotta pin. It repeats the From and To boxes, so it is `aria-hidden`.
+2. Saved routes.
+3. The From ⇄ To boxes, in a row.
+4. **Trip:** a `mat-button-toggle-group` bound to the form, _Round trip on set days_ (the default) or _One way_.
+5. **Days** (round trip only):
    - a toggle group of presets, **Thu → Mon**, **Wed → Mon**, **Fri → Tue** and **Fri → Sun**; the one matching the chosen days is selected (none when the days match no preset);
    - **Leave on** and **Come back on** `mat-select`s;
    - a live summary, e.g. "4 nights · 13 departures to compare".
-5. Dates and currency:
+6. Dates and currency:
    - **Round trip:** **First departure** and **Last departure** are dropdowns, not free date pickers, so only dates that match the chosen days can be picked (see _Round-trip dates_ below).
    - **One way:** date fields (`matInput type="date"`), **Departure from** and an optional **Departure until**.
    - All are outlined `mat-form-field`s; errors show under the field (`mat-error`, or a hint styled as an error for the period, which is checked on the whole form).
-6. The submit button, filled in gold with night text and full width: **Find the cheapest dates** (round trip, compass icon) or **Search flights** (one way).
+7. The submit button, filled in gold with night text and full width: **Find the cheapest dates** (round trip, compass icon) or **Search flights** (one way).
 
 The page opens with the title "Plan your journey" and an italic gold tagline.
 
@@ -83,8 +83,8 @@ The page opens with the title "Plan your journey" and an italic gold tagline.
 Results:
 
 - **After a search the page scrolls to the top**, so the results start at their title, not at the form's scroll position. This is done only there: the router's global scroll reset would also fire on every URL sync of the trip.
-- One way: `/search/results`.
-- Round trip: `/search/trips`, every trip cheapest first. The cheapest row is highlighted with a terracotta "Cheapest" badge (`--color-terracotta`).
+- One way: `/search/results`, with the overline "Results · one way".
+- Round trip: `/search/trips`, overline "Results · round trip", every trip cheapest first. The cheapest week is highlighted with a terracotta "Cheapest" badge (`--color-terracotta`).
 - **Airports in the results:** each flight shows where it leaves from and lands ("14:55 from Dusseldorf Weeze", "06:15 to Cologne"), since with several departure airports they can differ.
 
 #### Plane or bus (Ryanair vs Flixbus)
@@ -95,10 +95,11 @@ Round trips also compare Flixbus buses between the airports' cities (each airpor
 - **Loading** adds ", by plane and by bus" to the detail when buses are compared.
 - **Results** (`/search/trips`) are titled **Plane or bus?** when buses were found, else **Cheapest dates** as before:
   - **one card per week** (`.weeks`, an `<ol>` labelled "Weeks, cheapest first"), cheapest first by the week's best option; as many columns as fit (`--card-min-width`, 320px), so two on desktop and one on phones;
-  - each card: the dates as its heading (display serif) with a terracotta **Cheapest** pill on the week holding the cheapest trip of the search (the card also gets a terracotta frame), the destination below, then the **Ryanair** side and the **Flixbus** side;
+  - each card has an `id`, and `tabindex="-1"` so the week road can move focus to it. Its heading is the overline **Week n** (the week's place in the period, in date order, since the cards are sorted by price) and then the dates (display serif), with a terracotta **Cheapest** pill on the week holding the cheapest trip of the search (the card also gets a terracotta frame), the destination below, then the **Ryanair** side and the **Flixbus** side;
   - each side (`components/round-trip-cell/`, `mode` `flight` or `bus`): an icon (night-blue plane, green bus), the name and the round trip's total on the right, then each way: "07:50 → 09:20 · 1h 30m from Berlin Brandenburg" and, smaller, "FR 196 · €43.99" or "2 changes · via Dresden, Vienna · €34.46". "No flight" / "No bus" when a week has one side only;
   - the cheaper side of each week is deeper sand with a terracotta bar on its left and a terracotta total (`--side-total-color`); the verdict says it in words too, so it never relies on color alone;
   - **verdict** under the sides: "Bus cheaper by €10.41" / "Plane cheaper by €0.46" / "Same price", with "The plane is 14h 5m faster on the way out." below; "Only by plane" / "Only by bus" when a week has one side only;
+  - **week road** (`components/week-road/`), above the cards when there are at least two weeks: the period as a night-blue winding road with one filled `flag` per week, in date order, with the week's date and lowest price (plane or bus) under it. The cheapest week's flag and price are terracotta, with "Cheapest" written under them (not colour alone). Each flag is a button: it scrolls to that week's card (`ViewportScroller.scrollToAnchor`) and focuses it. Its accessible name is one sentence: "Week 7, Thu 28 Jan, from €82.73, cheapest". Long periods scroll sideways (`--week-stop-min-width`), starting with the cheapest week in view. With several destinations a week links to its cheapest card;
   - above the cards, who wins the weeks that have both options: "Ryanair is cheaper in 2 weeks, Flixbus in 7 weeks."; when only one ever wins, "Flixbus is cheaper in all 5 weeks with both options." (never "in 0 weeks"). Or the note on why buses weren't compared. Without buses, the cards show the Ryanair side only.
 - **Times are local to each stop**, as on the ticket: read from the API's text (`clockTime`), never converted to the browser's zone. Flight durations use both airports' time zones.
 
@@ -194,7 +195,7 @@ An outlined `mat-form-field` with a Material autocomplete, which provides the AR
 | To chosen                | The trip's dots are primary.                                                                                                                                                                   | The chosen line is bold with an arrow; the others fade (`--map-faded-opacity`)                                                                                                                     |
 | Any airport in a country | Same, and that country is filled `--color-primary-subtle` with a primary border.                                                                                                               | Lines to all its airports are bold                                                                                                                                                                 |
 
-- **Countries** are background only and can't be clicked. Ryanair countries are sand (`--color-map-land`), others a paler grey (`--color-map-land-muted`), on a calm blue-grey sea. Possible flights are thin gold lines; the chosen one is night blue.
+- **Countries** are background only and can't be clicked. Ryanair countries are sand (`--color-map-land`), others a paler grey (`--color-map-land-muted`), on a calm blue-grey sea. Possible flights are thin gold lines; the chosen one is the terracotta route line (`--color-terracotta`), with a terracotta arrow.
 - **Country names** use the display serif in spaced capitals, like an old map.
 - **Country names** are muted capitals, shown only when the country is big enough on screen.
 - **Airport names** sit beside their dot (right, then left, above, below), wherever they don't overlap another name. Otherwise they are hidden but still shown on hover.
@@ -274,6 +275,9 @@ Added for these screens, in `src/styles.scss` (colors come from the Material the
 | `--color-map-airport`, `--color-map-route`                                     | Airport dots and possible flights (at least 3:1 on land)          |
 | `--color-map-bus`                                                              | Ring of destinations Flixbus also reaches (4.4:1 on land)         |
 | `--color-gold`, `--color-gold-subtle`, `--color-gold-on-primary`               | Gold accents: taglines, highlights, the brand star and active tab |
+| `--color-terracotta`                                                           | "Best": cheapest week, winning side, chosen route, overlines      |
+| `--font-size-xs`, `--letter-spacing-overline`                                  | The overline style (`.overline`)                                  |
+| `--week-stop-min-width`, `--week-road-width`                                   | The week road: narrowest stop, road thickness                     |
 | `--font-family-display`                                                        | The serif for titles, the brand and country names                 |
 | `--map-stroke`, `--map-stroke-dot`, `--map-stroke-bold`, `--map-faded-opacity` | Map strokes, in on-screen pixels                                  |
 | `--radius-round`                                                               | Circles (swap button, legend dots)                                |

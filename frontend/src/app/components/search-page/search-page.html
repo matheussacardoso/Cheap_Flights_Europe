@@ -1,10 +1,15 @@
-<main class="night-page">
-  <div class="hero">
+<main class="page">
+  <header class="page-header">
+    <p class="overline">Search · step 2</p>
     <h1>Plan your journey</h1>
     <p class="tagline">Pick your days; we'll read the fares and find the best way to go.</p>
-  </div>
+  </header>
 
   <div class="container">
+    @if (routeLine(); as line) {
+      <app-route-line class="route-line" [from]="line.from" [to]="line.to" />
+    }
+
     <app-saved-routes-list class="saved" />
 
     <p class="form-hint">Fields marked * are required.</p>

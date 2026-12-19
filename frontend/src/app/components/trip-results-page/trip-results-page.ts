@@ -14,9 +14,14 @@ import {
 import { SearchResults } from '../../services/search-results';
 import { TripSelection } from '../../services/trip-selection';
 import { LegView, RoundTripCell, SideView } from '../round-trip-cell/round-trip-cell';
+import { WeekRoad, WeekStop } from '../week-road/week-road';
 
 interface WeekRow {
   key: string;
+  /** Id of the week's card, for the week road's links. */
+  anchor: string;
+  /** "Week 3": the week's place in the period, in date order. */
+  weekLabel: string;
   /** Holds the cheapest trip of the search. */
   isCheapest: boolean;
   /** Outbound and return dates (YYYY-MM-DD). */
@@ -49,7 +54,7 @@ interface Verdict {
 @Component({
   selector: 'app-trip-results-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [CurrencyPipe, DatePipe, MatButton, MatIcon, RoundTripCell, RouterLink],
+  imports: [CurrencyPipe, DatePipe, MatButton, MatIcon, RoundTripCell, RouterLink, WeekRoad],
   templateUrl: './trip-results-page.html',
   styleUrl: './trip-results-page.css',
 })
@@ -122,6 +127,8 @@ export class TripResultsPage {
       }
       const created: WeekRow = {
         key,
+        anchor: `week-${key}`,
+        weekLabel: '',
         isCheapest: false,
         outDate,
         backDate,
@@ -160,7 +167,9 @@ export class TripResultsPage {
     for (const side of sides) {
       side.isCheapest = side.total === cheapest;
     }
+    const outDates = [...new Set(all.map((week) => week.outDate))].sort();
     for (const week of all) {
+      week.weekLabel = `Week ${outDates.indexOf(week.outDate) + 1}`;
       week.verdict = verdict(week.flight, week.bus);
       week.isCheapest = !!(week.flight?.isCheapest || week.bus?.isCheapest);
     }
@@ -168,6 +177,32 @@ export class TripResultsPage {
     const best = (week: WeekRow) =>
       Math.min(week.flight?.total ?? Infinity, week.bus?.total ?? Infinity);
     return all.sort((a, b) => best(a) - best(b) || a.outDate.localeCompare(b.outDate));
+  });
+
+  /**
+   * One flag per week for the week road, in date order, with the week's lowest price. A week with
+   * several destinations links to its cheapest card. None for a single week: no road to show.
+   */
+  protected readonly weekStops = computed<WeekStop[]>(() => {
+    const byDate = new Map<string, WeekStop>();
+    // Rows are cheapest first, so the first row of each week is its cheapest.
+    for (const row of this.rows()) {
+      if (!byDate.has(row.outDate)) {
+        const best = [row.flight, row.bus]
+          .filter((side): side is SideView => !!side)
+          .sort((a, b) => a.total - b.total)[0];
+        byDate.set(row.outDate, {
+          label: row.weekLabel,
+          date: row.outDate,
+          price: best?.total ?? 0,
+          currency: best?.currency ?? '',
+          isCheapest: row.isCheapest,
+          anchor: row.anchor,
+        });
+      }
+    }
+    const stops = [...byDate.values()].sort((a, b) => a.date.localeCompare(b.date));
+    return stops.length > 1 ? stops : [];
   });
 
   /**

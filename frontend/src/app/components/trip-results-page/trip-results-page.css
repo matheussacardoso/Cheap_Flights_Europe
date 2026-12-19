@@ -23,6 +23,11 @@
   color: var(--color-text-muted);
 }
 
+/* The period at a glance, above the cards: a flag per week on the road. */
+.week-road {
+  margin: var(--space-6) 0 var(--space-2);
+}
+
 /* One card per week, cheapest first: as many columns as fit, one on phones. */
 .weeks {
   display: grid;
@@ -62,6 +67,17 @@
   font-size: var(--font-size-lg);
   font-weight: 700;
   line-height: var(--line-height-label);
+}
+
+/* "Week 3" above the dates, inside the heading so it is read with them. */
+.week-dates .overline {
+  display: block;
+  margin-bottom: var(--space-1);
+}
+
+/* A week road flag lands here: room above the card, below the nav bar. */
+.week {
+  scroll-margin-top: var(--space-4);
 }
 
 .badge {

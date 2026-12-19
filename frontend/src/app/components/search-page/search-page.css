@@ -30,6 +30,10 @@ form {
   border: none;
 }
 
+.route-line {
+  margin-bottom: var(--space-6);
+}
+
 .saved {
   display: block;
   margin-bottom: var(--space-6);

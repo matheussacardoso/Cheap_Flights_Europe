@@ -1,3 +1,4 @@
+import { ViewportScroller } from '@angular/common';
 import { provideHttpClient } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
@@ -34,10 +35,19 @@ const TRIPS: TripResponse[] = [
 ];
 
 describe('TripResultsPage', () => {
+  let scrollToAnchor: ReturnType<typeof vi.fn>;
+
   async function render(trips: TripResponse[]): Promise<HTMLElement> {
+    scrollToAnchor = vi.fn();
     TestBed.configureTestingModule({
       imports: [TripResultsPage],
-      providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting()],
+      providers: [
+        provideRouter([]),
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        // jsdom doesn't implement scrolling.
+        { provide: ViewportScroller, useValue: { scrollToAnchor } },
+      ],
     });
     TestBed.inject(SearchResults).setTrips(trips);
     TestBed.inject(TripSelection).airports.set(AIRPORTS);
@@ -58,6 +68,34 @@ describe('TripResultsPage', () => {
     expect(rows[0].textContent).toContain('€59.98');
     expect(rows[0].textContent).toContain('Cheapest');
     expect(rows[1].textContent).not.toContain('Cheapest');
+    // Cards are cheapest first, but each is named by its place in the period.
+    expect(rows[0].querySelector('h2')?.textContent).toContain('Week 2');
+    expect(rows[1].querySelector('h2')?.textContent).toContain('Week 1');
+  });
+
+  it('shows the weeks in date order on the road, and a flag leads to its card', async () => {
+    const element = await render(TRIPS);
+    const stops = [...element.querySelectorAll<HTMLButtonElement>('app-week-road button')];
+
+    const names = stops.map((stop) =>
+      stop.querySelector('.visually-hidden')?.textContent?.replace(/\s+/g, ' ').trim(),
+    );
+    expect(names).toEqual([
+      'Week 1, Thu 3 Dec, from €120.00',
+      'Week 2, Thu 10 Dec, from €59.98, cheapest',
+    ]);
+    expect(stops[1].classList).toContain('is-cheapest');
+
+    stops[1].click();
+    const card = element.querySelector('.week.is-cheapest');
+    expect(scrollToAnchor).toHaveBeenCalledWith(card?.id);
+    expect(document.activeElement).toBe(card);
+  });
+
+  it('draws no road for a single week', async () => {
+    const element = await render([TRIPS[0]]);
+    expect(element.querySelector('.week')).not.toBeNull();
+    expect(element.querySelector('app-week-road')).toBeNull();
   });
 
   describe('with buses', () => {

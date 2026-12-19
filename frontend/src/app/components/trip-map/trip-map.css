@@ -68,7 +68,7 @@ svg:active {
   font-weight: bold;
 }
 
-/* Flights: thin possible flights; the chosen one is bold and the rest fade. */
+/* Flights: thin possible flights; the chosen one is a bold terracotta route line, the rest fade. */
 .flight {
   fill: none;
   stroke: var(--color-map-route);
@@ -82,13 +82,13 @@ svg:active {
 }
 
 .flights.has-chosen .flight.is-chosen {
-  stroke: var(--color-primary);
+  stroke: var(--color-terracotta);
   stroke-width: var(--map-stroke-bold);
   opacity: 1;
 }
 
 .arrow {
-  fill: var(--color-primary);
+  fill: var(--color-terracotta);
 }
 
 /* Airports */

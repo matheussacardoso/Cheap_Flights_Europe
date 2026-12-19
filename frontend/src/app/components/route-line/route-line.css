@@ -1,0 +1,33 @@
+:host {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.dot {
+  flex-shrink: 0;
+  width: var(--space-2);
+  height: var(--space-2);
+  border-radius: var(--radius-round);
+  background-color: var(--color-night);
+}
+
+.code {
+  flex-shrink: 0;
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  letter-spacing: var(--letter-spacing-overline);
+  color: var(--color-night);
+}
+
+/* The route itself: terracotta, the colour of the chosen and the cheapest. */
+.line {
+  flex: 1;
+  min-width: var(--space-8);
+  border-top: 2px solid var(--color-terracotta);
+}
+
+.pin {
+  flex-shrink: 0;
+  color: var(--color-terracotta);
+}
